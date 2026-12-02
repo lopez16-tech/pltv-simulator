@@ -3,24 +3,24 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap">
 <style>
 /* Layout: one centered column; five full-page stages shown one at a time (start, sending, overview, analysis, conclusion). */
 :root{
-  --bg:#ECE8E1; --surface:#F7F4EF; --fg:#2A2825; --muted:#6B665E; --line:#D6D0C6;
-  --track:#E1DCD2; --accent:#D6452B; --gold:#C98A12; --accent-fg:#fff; --good:#2F7D4F; --warn:#A8620A;
-  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --f-head:'Space Grotesk','Inter',system-ui,sans-serif;
+  --bg:#EEF0F4; --surface:#F9FAFC; --fg:#16202F; --muted:#5A6577; --line:#D3D8E2;
+  --track:#E0E4EC; --accent:#990000; --alt:#011F5B; --accent-fg:#fff; --good:#2F7D4F; --warn:#9A5B00;
+  --f-body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-head:'Libre Franklin','Source Sans 3',system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#1B1A18; --surface:#252421; --fg:#EDE9E2; --muted:#A39D92; --line:#3A3733;
-  --track:#34322E; --accent:#FF7A5C; --gold:#E8B04A; --accent-fg:#1B1A18; --good:#6CC28E; --warn:#E8A44A; color-scheme:dark}}
+  --bg:#0F131A; --surface:#171C25; --fg:#E6EAF2; --muted:#98A2B5; --line:#2C3442;
+  --track:#2A3140; --accent:#F0696B; --alt:#7FA2E8; --accent-fg:#10131A; --good:#6CC28E; --warn:#E8A44A; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#1B1A18; --surface:#252421; --fg:#EDE9E2; --muted:#A39D92; --line:#3A3733;
-  --track:#34322E; --accent:#FF7A5C; --gold:#E8B04A; --accent-fg:#1B1A18; --good:#6CC28E; --warn:#E8A44A; color-scheme:dark}
+  --bg:#0F131A; --surface:#171C25; --fg:#E6EAF2; --muted:#98A2B5; --line:#2C3442;
+  --track:#2A3140; --accent:#F0696B; --alt:#7FA2E8; --accent-fg:#10131A; --good:#6CC28E; --warn:#E8A44A; color-scheme:dark}
 
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.5;
   padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:860px;margin:0 auto}
 h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance;letter-spacing:-.01em}
@@ -34,21 +34,20 @@ h2:focus{outline:none}
 .stage{display:grid;gap:22px}
 
 /* start */
-.start{min-height:62vh;align-content:center;justify-items:center;text-align:center;gap:18px}
-.start .lede{margin-inline:auto}
-.big{background:var(--accent);color:var(--accent-fg);border:0;border-radius:12px;padding:18px 34px;font-family:var(--f-head);font-weight:700;font-size:1.25rem;cursor:pointer}
+.start{min-height:62vh;align-content:center;justify-items:start;text-align:left;gap:18px}
+.big{background:var(--accent);color:var(--accent-fg);border:0;border-radius:6px;padding:18px 34px;font-family:var(--f-head);font-weight:700;font-size:1.25rem;cursor:pointer}
 .big:hover{filter:brightness(1.07)}
 .facts{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
 .assume{width:100%;max-width:560px;text-align:left;margin-top:14px}
-.assume summary{cursor:pointer;color:var(--muted);font-size:.85rem;text-align:center}
-.assume form{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:12px}
+.assume summary{cursor:pointer;color:var(--muted);font-size:.85rem}
+.assume form{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;margin-top:12px}
 .field{display:grid;grid-template-columns:1fr 100px;gap:8px;align-items:center}
 .field small{display:block;color:var(--muted);font-size:.76rem;line-height:1.3}
 .field.wide{grid-template-columns:1fr}
 input,select,button{font:inherit;color:var(--fg)}
-input[type=number],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-variant-numeric:tabular-nums}
+input[type=number],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 8px;font-variant-numeric:tabular-nums}
 input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.presets{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
 .chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.8rem;cursor:pointer}
 .chip:hover{border-color:var(--accent)}
 
@@ -56,7 +55,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
 .sending{min-height:62vh;align-content:center;gap:26px}
 .send-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:560px){.send-grid{grid-template-columns:minmax(0,1fr)}}
-.send-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:8px;min-width:0}
+.send-card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:8px;min-width:0}
 .send-card .t{font-weight:600;font-size:.9rem}
 .send-card .h{color:var(--muted);font-size:.8rem}
 .send-card .st{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -69,12 +68,12 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
 .steps{display:flex;gap:6px;flex-wrap:wrap;margin:0;padding:0;list-style:none;font-size:.78rem}
 .steps li{padding:3px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .steps li.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px;min-width:0}
 .card h3{margin-bottom:4px}
 .sub{color:var(--muted);font-size:.86rem;margin:0 0 14px;max-width:68ch}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
 .tile b{display:block;font-family:var(--f-head);font-size:1.7rem;font-variant-numeric:tabular-nums;line-height:1.15}
 .tile span{color:var(--muted);font-size:.8rem}
 .bars{display:grid;gap:12px}
@@ -86,12 +85,12 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
 .line{display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:10px;align-items:center}
 .track{position:relative;height:22px;background:var(--track);border-radius:3px}
 .fill{height:100%;border-radius:3px 0 0 3px;background:var(--accent);min-width:2px;transition:width .4s}
-.fill.gold{background:var(--gold)}
+.fill.gold{background:var(--alt)}
 .target{position:absolute;left:80%;top:-4px;bottom:-4px;width:2px;background:var(--fg);opacity:.75}
 .val{font-variant-numeric:tabular-nums;font-weight:600;text-align:right;font-size:.9rem}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--muted);margin-top:14px}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--accent);vertical-align:-1px}
-.legend .g::before{background:var(--gold)}
+.legend .g::before{background:var(--alt)}
 .legend .t::before{width:2px;height:12px;border-radius:0;background:var(--fg);margin-right:7px;vertical-align:-2px}
 .tablewrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.86rem}
@@ -117,8 +116,8 @@ td.l,th.l{text-align:left}
 .note p{margin:0}
 .note b{color:var(--fg);font-weight:600}
 .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-.next{background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:11px 20px;font-weight:600;cursor:pointer}
-.ghost{background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 16px;cursor:pointer}
+.next{background:var(--accent);color:var(--accent-fg);border:0;border-radius:4px;padding:11px 20px;font-weight:600;cursor:pointer}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:4px;padding:10px 16px;cursor:pointer}
 .ghost:hover{border-color:var(--accent)}
 details.h summary{cursor:pointer;color:var(--muted);font-size:.85rem;margin-top:14px}
 .warn{color:var(--warn);font-size:.82rem;margin:0}
@@ -136,10 +135,28 @@ svg .dot{fill:var(--accent)}
 .legend .th::before{opacity:.4}
 .legend .b::before{background:var(--accent)}
 #s-conclusion .nav{order:9}
-.alt{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.85rem;flex-wrap:wrap;justify-content:center}
+svg .zline{stroke:var(--fg);stroke-width:1;stroke-dasharray:3 3;opacity:.6}
+svg .ci{stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+svg .pt{fill:var(--accent)}
+svg .lab{fill:var(--fg);font-size:12px;font-family:var(--f-body)}
+svg .val2{fill:var(--muted);font-size:11px;font-family:var(--f-body)}
+svg .pd{fill:var(--muted);opacity:.65}
+svg .po{fill:var(--accent)}
+.help h3{font-size:1.05rem;margin-bottom:8px}
+.help p,.help li{max-width:70ch;font-size:.92rem}
+.help p{margin:0 0 10px}
+.help ul,.help ol{margin:0 0 10px;padding-left:1.2rem;display:grid;gap:4px}
+.help pre{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;overflow-x:auto;font:12px/1.5 ui-monospace,Menlo,monospace;margin:0 0 10px}
+.help dl{display:grid;grid-template-columns:minmax(7rem,12rem) minmax(0,1fr);gap:6px 14px;margin:0 0 10px;font-size:.9rem}
+@media(max-width:560px){.help dl{grid-template-columns:minmax(0,1fr)}}
+.help dt{font-weight:600}
+.help dd{margin:0;color:var(--muted)}
+.sec{margin-top:20px}
+.sec:first-child{margin-top:0}
+.alt{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.85rem;flex-wrap:wrap}
 .linkbtn{background:transparent;border:0;color:var(--fg);text-decoration:underline;cursor:pointer;padding:0;font-size:.85rem}
 .up{display:grid;gap:10px}
-.up textarea{width:100%;min-height:84px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--fg)}
+.up textarea{width:100%;min-height:84px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--fg)}
 .up input[type=file]{width:100%}
 .upbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .map{display:grid;gap:8px;margin-top:6px}
@@ -148,18 +165,18 @@ svg .dot{fill:var(--accent)}
 .msgs .e{color:var(--accent)}.msgs .w{color:var(--warn)}.msgs .o{color:var(--good)}
 .subj{display:grid;gap:6px;margin-bottom:12px}
 .subj label{font-size:.85rem;color:var(--muted)}
-.subj input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.subj input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 8px}
 .stack{display:grid;gap:14px}
 .mini{font-size:.82rem}
 .rowtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .seg button{background:transparent;border:0;padding:6px 14px;cursor:pointer;font-size:.85rem}
 .seg button.on{background:var(--fg);color:var(--bg)}
 .rawbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 10px}
 .rawpage{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
-.rawwrap{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.rawwrap{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:4px}
 #rawTable thead th{position:sticky;top:0;background:var(--surface)}
-#rawText,#asText{width:100%;height:120px;margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--fg)}
+#rawText,#asText{width:100%;height:120px;margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--fg)}
 .stage.leaving{opacity:0;transform:translateY(-12px);transition:opacity .28s ease,transform .28s ease}
 .stage.entering>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
 .stage.entering>*:nth-child(2){animation-delay:.07s}
@@ -181,6 +198,7 @@ svg .dot{fill:var(--accent)}
     <p class="lede">Send four subject lines to 5,884 simulated students and see who registers.</p>
     <button class="big" id="go" type="button">Run the experiment</button>
     <div class="facts">13 college houses · 4 groups · 4 emails</div>
+    <div class="alt"><button class="linkbtn" type="button" data-mode="help">How to use this app</button></div>
     <div class="alt"><span>Running it for real?</span><button class="linkbtn" type="button" data-mode="assign">Plan the experiment</button><span>·</span><button class="linkbtn" type="button" data-mode="load">Analyze real results</button></div>
     <details class="assume">
       <summary>Change the assumptions</summary>
@@ -210,12 +228,120 @@ svg .dot{fill:var(--accent)}
     </details>
   </section>
 
+  <!-- How to use -->
+  <section class="stage help" id="s-help" hidden>
+    <div>
+      <h2 tabindex="-1">How to use this app</h2>
+      <p class="lede">The app has three jobs: practice the experiment on made-up data, plan the real one, and analyze the real results.</p>
+    </div>
+
+    <div class="card">
+      <h3>The three modes</h3>
+      <dl>
+        <dt>Run the experiment</dt><dd>A simulation. It invents 5,884 students, sends them four emails, and shows what the analysis would say. Use it to see how the design behaves and how much it can detect.</dd>
+        <dt>Plan the experiment</dt><dd>Before launch. Upload your roster and the app splits the houses into four groups and randomly assigns one email to each.</dd>
+        <dt>Analyze real results</dt><dd>After the election. Upload who got which email and who registered, and the app runs the same overview and analysis on your real data.</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h3>Running the simulation</h3>
+      <ol>
+        <li>On the start page, press Run the experiment. Open Change the assumptions first if you want to try different numbers.</li>
+        <li>Watch the sending screen. The four emails go out and registrations are counted. It takes about 17 seconds.</li>
+        <li>On the overview, see how many students registered under each email, and open Raw data to see every row.</li>
+        <li>On the analysis page, see each effect with a confidence interval, then the regression and two checks.</li>
+        <li>On the conclusion page, the app repeats the experiment about 1,000 times, five separate times. The lines show the estimate settling. The results show how often each effect was found.</li>
+      </ol>
+      <p>Every page has a Back button.</p>
+    </div>
+
+    <div class="card">
+      <h3>The assumptions</h3>
+      <dl>
+        <dt>Baseline rate</dt><dd>The average percent who register, across the four emails.</dd>
+        <dt>Social charge</dt><dd>Percentage points a social subject line adds (for example, "Join your housemates").</dd>
+        <dt>Civic charge</dt><dd>Percentage points a civic subject line adds (for example, "Make your voice count").</dd>
+        <dt>Social × civic</dt><dd>The extra effect when both are present. A negative number means the two appeals overlap.</dd>
+        <dt>House-to-house SD</dt><dd>How much houses differ from each other for reasons unrelated to the email. Zero means houses are identical apart from chance.</dd>
+        <dt>Chance a registrant votes</dt><dd>The share of registered students who vote. It shrinks every effect in the voting follow-up.</dd>
+        <dt>Elections pooled</dt><dd>How many elections are combined in the pooled voting result.</dd>
+        <dt>Significance level</dt><dd>How small a p-value must be to count as significant. 0.05 is the usual choice.</dd>
+        <dt>Repeats for power</dt><dd>How many times the experiment is repeated on the conclusion page.</dd>
+        <dt>Waiting time</dt><dd>How slowly the repeats play out. Slow takes about 25 seconds.</dd>
+        <dt>Random seed</dt><dd>Leave it blank for a new experiment every time. Enter a number to get the same experiment again.</dd>
+        <dt>Test</dt><dd>The t test is more cautious with only 13 houses. The normal test is what many programs use by default.</dd>
+      </dl>
+      <p>The three presets set common starting points. Slide values match the presentation. 5% baseline raises the registration rate. No true effects sets every effect to zero, which shows how often the test finds something that is not there.</p>
+    </div>
+
+    <div class="card">
+      <h3>Planning a real experiment</h3>
+      <p>Choose Plan the experiment on the start page. You need a roster file with one row per student. It must have a house column, and a student id column is strongly recommended. Class year and an existing group column are optional.</p>
+      <pre>student_id,house,class_year
+S0001,Harrison,2028
+S0002,Hill,2027</pre>
+      <ol>
+        <li>Upload the file, or paste its text. Check that the columns were matched correctly.</li>
+        <li>Edit the four subject lines so they match what you will send.</li>
+        <li>Pick how houses are grouped: your own group column, the groups from the slides (if your houses are Penn's 13), or a split balanced by size.</li>
+        <li>Leave the seed blank, or enter one. Press Assign the emails.</li>
+        <li>Read the balance checks, then copy the assignment file. Keep the seed with it.</li>
+      </ol>
+      <p>The assignment file has one row per student with the columns student_id, house, group, email, social, civic and subject. Load it into your mailing tool.</p>
+    </div>
+
+    <div class="card">
+      <h3>Analyzing real results</h3>
+      <p>Choose Analyze real results. The file can have one row per student:</p>
+      <pre>student_id,house,email,registered
+S0001,Harrison,3,0
+S0002,Harrison,3,1</pre>
+      <p>Or one row per house, with how many students it had and how many registered:</p>
+      <pre>house,email,students,registered
+Harrison,3,792,34
+Hill,3,489,15</pre>
+      <ul>
+        <li>The email can be 1 to 4, or the words Neither, Social only, Civic only and Both. If your file has social and civic columns instead, match those.</li>
+        <li>The outcome is 1 if the student registered and 0 if not. In a house-level file it is a count.</li>
+        <li>A delivered column is optional. Rows marked 0 or no are left out.</li>
+        <li>The app shows what it found and any problems before you continue. Press Analyze these results when it says Ready.</li>
+      </ul>
+      <p>You then get the overview, the analysis, and a conclusion page with confidence intervals and a permutation test. The conclusion page does not run a simulation, because you already have real data.</p>
+    </div>
+
+    <div class="card">
+      <h3>Reading the results</h3>
+      <dl>
+        <dt>Effect in points</dt><dd>The difference in registration rate, in percentage points, between emails with and without a feature.</dd>
+        <dt>95% confidence interval</dt><dd>The range of effects the data can reasonably support. If it includes zero, the data cannot rule out no effect.</dd>
+        <dt>Odds ratio</dt><dd>Above 1 means the feature raised the odds of registering. Below 1 means it lowered them.</dd>
+        <dt>p-value</dt><dd>How surprising the result would be if the emails did nothing. Smaller is more surprising.</dd>
+        <dt>Permutation test</dt><dd>Reassigns the four emails across the four house groups in every possible way and asks how often the result is as large as yours. With only four groups, the smallest p-value possible is about 0.33.</dd>
+        <dt>Power</dt><dd>How often an experiment like this finds an effect that is really there. 80% is the usual target.</dd>
+        <dt>False-positive rate</dt><dd>How often the test finds an effect when none exists. It should match the significance level.</dd>
+      </dl>
+      <p>Treat a significant clustered test with caution when the permutation test disagrees. With 13 houses and four randomized groups, the clustered test can be too eager.</p>
+    </div>
+
+    <div class="card">
+      <h3>Files and privacy</h3>
+      <ul>
+        <li>Files you upload are read inside your browser. Nothing is sent to a server.</li>
+        <li>Student data is sensitive. For real data, open the saved copy of the app on your own computer instead of a shared page.</li>
+        <li>On a shared page, use Copy as CSV to get a file out. The Download button appears when the app is opened from your own computer.</li>
+        <li>Try a sample file on either real-data page to see the expected format.</li>
+      </ul>
+    </div>
+
+    <div class="nav"><button class="ghost" id="helpBack" data-go="start" type="button">Back</button><span></span></div>
+  </section>
+
   <!-- Plan a real experiment -->
   <section class="stage" id="s-assign" hidden>
     <div>
-      <div class="eyebrow">Before launch</div>
       <h2 tabindex="-1">Plan the experiment</h2>
-      <p class="lede">Upload your roster. The app groups the houses, gives each group one of the four emails at random, and checks that the groups are balanced. The file stays in your browser.</p>
+      <p class="lede">Upload your roster. The app groups the houses, gives each group one of the four emails at random, and checks that the groups are balanced. The file stays in your browser. <button class="linkbtn" type="button" data-mode="help">How to use this app</button></p>
     </div>
     <div class="card"><h3>1 · Roster</h3><p class="sub">One row per student, with at least a student id and a house.</p><div id="asUp"></div></div>
     <div class="card">
@@ -241,9 +367,8 @@ svg .dot{fill:var(--accent)}
   <!-- Analyze real results -->
   <section class="stage" id="s-load" hidden>
     <div>
-      <div class="eyebrow">After the election</div>
       <h2 tabindex="-1">Analyze real results</h2>
-      <p class="lede">Upload the file with each student's email and outcome. The app reads it, shows the same overview and analysis as the simulation, and reports estimates with confidence intervals. The file stays in your browser.</p>
+      <p class="lede">Upload the file with each student's email and outcome. The app reads it, shows the same overview and analysis as the simulation, and reports estimates with confidence intervals. The file stays in your browser. <button class="linkbtn" type="button" data-mode="help">How to use this app</button></p>
     </div>
     <div class="card"><h3>1 · Results file</h3><p class="sub">One row per student (outcome 1 or 0), or one row per house with a student count and a registration count.</p><div id="ldUp"></div></div>
     <div class="card" id="ldCheck"><h3>2 · Check</h3><p class="sub">Upload a file to see what the app found.</p></div>
@@ -258,6 +383,7 @@ svg .dot{fill:var(--accent)}
     </div>
     <div class="counter" id="counter" aria-live="off">0</div>
     <div class="send-grid" id="sendGrid"></div>
+    <div><button class="ghost" id="sendBack" type="button">Back</button></div>
   </section>
 
   <!-- 3. Overview -->
@@ -267,7 +393,6 @@ svg .dot{fill:var(--accent)}
       <h2 tabindex="-1">What happened</h2>
       <p class="lede" id="ovLede"></p>
     </div>
-    <div class="tiles" id="ovTiles"></div>
     <div class="card">
       <h3>Registration rate by email</h3>
       <p class="sub">Each email went to one group of houses.</p>
@@ -293,25 +418,43 @@ svg .dot{fill:var(--accent)}
         <textarea id="rawText" readonly hidden aria-label="CSV text"></textarea>
       </div>
     </div>
-    <div class="nav"><button class="ghost" data-go="start" type="button">Start over</button><button class="next" data-go="analysis" type="button">Analyze the results</button></div>
+    <div class="nav"><button class="ghost" id="ovBack" data-go="start" type="button">Back</button><button class="next" data-go="analysis" type="button">Analyze the results</button></div>
   </section>
 
   <!-- 4. Analysis -->
   <section class="stage" id="s-analysis" hidden>
     <ol class="steps"><li>Overview</li><li class="on">Analysis</li><li>Conclusion</li></ol>
     <div>
-      <h2 tabindex="-1">What the data says</h2>
-      <p class="lede">Two steps: work out each effect from the four rates, then run a regression to check whether the effects are bigger than chance.</p>
+      <h2 tabindex="-1">Are the effects real?</h2>
+      <p class="lede">Work out the rate for each email, then the effects, then a regression. Two checks at the end test whether chance alone could explain what you see.</p>
     </div>
     <div class="card">
-      <h3>1 · Effects from the four rates</h3>
+      <h3>1 · Rate for each email</h3>
+      <p class="sub">Registration rate with a 95% confidence interval that allows for houses differing from each other.</p>
+      <div class="tablewrap"><table id="ratesTable"></table></div>
+    </div>
+    <div class="card">
+      <h3>2 · Effects from the four rates</h3>
       <p class="sub">Pool the two emails with a factor on and compare them with the two with it off.</p>
       <div class="calc" id="calc"></div>
+      <div id="forest" style="margin-top:16px"></div>
     </div>
     <div class="card">
-      <h3>2 · Logistic regression</h3>
+      <h3>3 · Logistic regression</h3>
       <p class="sub" id="fitSub"></p>
       <div class="tablewrap"><table id="fitTable"></table></div>
+    </div>
+    <div class="card">
+      <h3>4 · Two checks</h3>
+      <div class="sec">
+        <h3 style="font-size:.92rem">Do houses differ more than chance?</h3>
+        <p class="sub" id="dispText" style="margin-bottom:0"></p>
+      </div>
+      <div class="sec">
+        <h3 style="font-size:.92rem">Permutation test</h3>
+        <p class="sub" id="permText"></p>
+        <div class="mcgrid" id="permPlots" style="margin-top:0"></div>
+      </div>
     </div>
     <div class="card"><p class="readout" id="anRead"></p>
       <p class="meta" style="margin-top:8px">One experiment cannot show whether the design works, so the next page repeats it many times.</p></div>
@@ -322,7 +465,7 @@ svg .dot{fill:var(--accent)}
   <section class="stage" id="s-conclusion" hidden>
     <ol class="steps"><li>Overview</li><li>Analysis</li><li class="on">Conclusion</li></ol>
     <div>
-      <h2 tabindex="-1">What to conclude</h2>
+      <h2 tabindex="-1">What to make of it</h2>
       <p class="lede" id="cnLede"></p>
     </div>
     <div class="card" id="cnReal" hidden></div>
@@ -409,10 +552,11 @@ function fitLogit(X,N,Y,method){
   for(let i=0;i<G;i++){const r=Y[i]-N[i]*mu[i];for(let a=0;a<K;a++)for(let c=0;c<K;c++)M[a][c]+=X[i][a]*X[i][c]*r*r}
   const corr=(G/(G-1))*((sn-1)/(sn-K));
   const BM=B.map(row=>[0,1,2,3].map(c=>sum([0,1,2,3].map(k=>row[k]*M[k][c]))));
-  const se=[0,1,2,3].map(a=>Math.sqrt(corr*sum([0,1,2,3].map(k=>BM[a][k]*B[k][a]))));
+  const V=[0,1,2,3].map(a=>[0,1,2,3].map(c=>corr*sum([0,1,2,3].map(k=>BM[a][k]*B[k][c]))));
+  const se=[0,1,2,3].map(a=>Math.sqrt(V[a][a]));
   const z=b.map((v,a)=>v/se[a]);
   const p=z.map(v=>pTwoSided(v,method,G-1));
-  return {b,se,z,p};
+  return {b,se,z,p,V};
 }
 
 function cellP(P,S,C){const v=(P.base+0.5*P.eS*S+0.5*P.eC*C+0.5*P.eSC*S*C)/100;return Math.min(0.999,Math.max(0.0005,v))}
@@ -449,13 +593,14 @@ const f2=x=>(x>=0?'':'−')+Math.abs(x).toFixed(2);
 const f1=x=>(x>=0?'':'−')+Math.abs(x).toFixed(1);
 const listJoin=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1];
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const STAGES=['start','assign','load','sending','overview','analysis','conclusion'];
+const STAGES=['start','help','assign','load','sending','overview','analysis','conclusion'];
 const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const groupHouses=(exp,g)=>exp.rows.filter(r=>r.h.g===g).map(r=>r.h);
 const S={P:null,exp:null,sims:null,mc:null,mcRunning:false,skip:false,run:0,timers:[],mode:'sim',real:null,up:{as:null,ld:null}};
 
 let cur='start',trTok=0;
 function show(name){
+  if(name==='help'&&cur!=='help'){S.helpFrom=cur==='sending'?'start':cur;$('helpBack').dataset.go=S.helpFrom}
   const tk=++trTok,from=$('s-'+cur);
   STAGES.forEach(s=>$('s-'+s).classList.remove('entering'));
   if(reduce||name===cur){from.classList.remove('leaving');swap(name);return}
@@ -560,6 +705,7 @@ function renderMC(){
 
 /* ---------- flow ---------- */
 async function start(){
+  if(S.cancelSend)S.cancelSend();
   S.timers.forEach(clearTimeout);S.timers=[];
   const P=readParams();const run=++S.run;
   S.mode='sim';S.real=null;
@@ -585,6 +731,7 @@ function playSending(run){
     $('sendGrid').innerHTML=[0,1,2,3].map(g=>{const n=sum(rows.filter(r=>r.h.g===g).map(r=>r.n));
       return `<div class="send-card"><div class="t">Email ${exp.perm[g]+1} · ${EMAIL_NAMES[exp.perm[g]]}</div><div class="h">${GROUPS[g].map(h=>h.name).join(', ')}</div><div class="pbar"><i id="pb${g}"></i></div><div class="st" id="st${g}">Waiting · ${n.toLocaleString('en-US')} students</div></div>`}).join('');
     let finished=false;
+    S.cancelSend=()=>{finished=true;S.timers.forEach(clearTimeout);S.timers=[]};
     const done=()=>{if(finished)return;finished=true;S.timers.forEach(clearTimeout);S.timers=[];if(run===S.run){show('overview')}resolve()};
     const T=(fn,ms)=>S.timers.push(setTimeout(fn,ms*1000*dur));
     const counts=[0,0,0,0];
@@ -607,12 +754,13 @@ function playSending(run){
 function rateByEmail(exp){const r=[0,0,0,0],n=[0,0,0,0],y=[0,0,0,0];
   exp.rows.forEach(x=>{n[x.e]+=x.n;y[x.e]+=x.reg});for(let e=0;e<4;e++)r[e]=y[e]/n[e];return {r,n,y}}
 function renderOverview(){
+  $('ovBack').dataset.go=S.mode==='real'?'load':'start';
   S.raw=null;$('rawPanel').hidden=true;$('rawText').hidden=true;$('rawBtn').setAttribute('aria-expanded','false');$('rawBtn').textContent='View raw data';
   const exp=S.exp,{r,n,y}=rateByEmail(exp);
   const total=sum(n),reg=sum(y);
   $('ovLede').textContent=`${total.toLocaleString('en-US')} students in ${exp.rows.length} houses got one of four subject lines. ${reg.toLocaleString('en-US')} registered to vote.`;
   const best=r.indexOf(Math.max(...r)),low=r.indexOf(Math.min(...r));
-  $('ovTiles').innerHTML=`<div class="tile"><b>${total.toLocaleString('en-US')}</b><span>students emailed</span></div><div class="tile"><b>${reg.toLocaleString('en-US')}</b><span>registered (${(reg/total*100).toFixed(1)}%)</span></div><div class="tile"><b>Email ${best+1}</b><span>highest rate: ${EMAIL_NAMES[best].toLowerCase()}, ${(r[best]*100).toFixed(1)}%</span></div>`;
+  $('ovLede').textContent=`${total.toLocaleString('en-US')} students in ${exp.rows.length} houses got one of four subject lines, and ${reg.toLocaleString('en-US')} registered (${(reg/total*100).toFixed(1)}%). Email ${best+1} (${EMAIL_NAMES[best].toLowerCase()}) had the highest rate, ${(r[best]*100).toFixed(1)}%.`;
   const mx=Math.max(...r)*1.15;
   $('ovBars').innerHTML=[0,1,2,3].map(e=>`<div class="bar-row"><div class="bar-label">Email ${e+1}<small>${EMAIL_NAMES[e]}</small></div><div class="line"><div class="track"><div class="fill" style="width:${(r[e]/mx*100).toFixed(1)}%"></div></div><div class="val">${(r[e]*100).toFixed(1)}%</div></div></div>`).join('');
   $('groupTable').innerHTML=`<thead><tr><th>Group</th><th class="l">Houses</th><th class="l">Email</th><th>Students</th><th>Registered</th><th>Rate</th></tr></thead><tbody>`+
@@ -658,24 +806,80 @@ function renderRaw(){
 function rawCsv(){return [((S.raw.view==='students'&&S.raw.head)?S.raw.head:RAW_HEAD[S.raw.view]).join(','),...rawData().map(r=>r.join(','))].join('\n')}
 
 /* ---------- analysis ---------- */
+function gammaQ(a,x){
+  if(x<=0)return 1;
+  const g=Math.exp(-x+a*Math.log(x)-lgamma(a));
+  if(x<a+1){let ap=a,del=1/a,sm=del;for(let n=0;n<300;n++){ap++;del*=x/ap;sm+=del;if(Math.abs(del)<Math.abs(sm)*3e-12)break}return 1-sm*g}
+  let b=x+1-a,c=1e300,d=1/b,h=d;
+  for(let i=1;i<300;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}
+  return g*h;
+}
+const chiSf=(x,df)=>gammaQ(df/2,x/2);
+const EMAIL_X=[[1,-1,-1,1],[1,1,-1,-1],[1,-1,1,-1],[1,1,1,1]];
+// Model-based rates and effects, with delta-method intervals from the clustered covariance.
+function modelEffects(fit,method,G){
+  const tc=tCrit(method,G-1),quad=g=>{let q=0;for(let a=0;a<4;a++)for(let c=0;c<4;c++)q+=g[a]*fit.V[a][c]*g[c];return Math.max(0,q)};
+  const eta=EMAIL_X.map(x=>x.reduce((t,v,i)=>t+v*fit.b[i],0)),pr=eta.map(expit);
+  const rates=EMAIL_X.map((x,e)=>{const se=Math.sqrt(quad(x));return {p:pr[e],lo:expit(eta[e]-tc*se),hi:expit(eta[e]+tc*se)}});
+  const gp=EMAIL_X.map((x,e)=>x.map(v=>pr[e]*(1-pr[e])*v));
+  const comb=w=>{const g=[0,0,0,0];w.forEach((wt,e)=>gp[e].forEach((v,a)=>g[a]+=wt*v));const est=sum(w.map((wt,e)=>wt*pr[e]))*100,se=Math.sqrt(quad(g))*100;return {est,se,lo:est-tc*se,hi:est+tc*se}};
+  return {rates,tc,eff:[comb([-.5,.5,-.5,.5]),comb([-.5,-.5,.5,.5]),comb([.5,-.5,-.5,.5])]};
+}
+function dispersion(exp,fit){
+  let x2=0;exp.rows.forEach(r=>{const m=expit(r.x.reduce((t,v,i)=>t+v*fit.b[i],0));x2+=(r.reg-r.n*m)**2/(r.n*m*(1-m))});
+  const df=exp.rows.length-4;return {x2,df,ratio:df>0?x2/df:NaN,p:df>0?chiSf(x2,df):NaN};
+}
+function forestSvg(eff){
+  const W=600,rowH=40,T=8,L=118,RR=200,H=T+rowH*3+30,pw=W-L-RR;
+  const lo=Math.min(0,...eff.map(e=>e.lo)),hi=Math.max(0,...eff.map(e=>e.hi)),pad=(hi-lo)*0.1||0.5,a=lo-pad,b=hi+pad,sx=v=>L+(v-a)/(b-a)*pw;
+  const span=b-a,step=[0.25,0.5,1,2,5,10].find(q=>span/q<=7)||10;
+  let t='';for(let v=Math.ceil(a/step)*step;v<=b;v+=step){const x=sx(v);t+=`<line class="grid" x1="${x}" x2="${x}" y1="${T}" y2="${T+rowH*3}"/><text class="tick" x="${x}" y="${T+rowH*3+14}" text-anchor="middle">${(Math.abs(v)<1e-9?0:v).toFixed(step<1?2:0).replace('-','−')}</text>`}
+  const rows=eff.map((e,i)=>{const y=T+rowH*i+rowH/2;return `<text class="lab" x="0" y="${y+4}">${NAMES[i]}</text><line class="ci" x1="${sx(e.lo)}" x2="${sx(e.hi)}" y1="${y}" y2="${y}"/><circle class="pt" cx="${sx(e.est)}" cy="${y}" r="5"/><text class="val2" x="${W-RR+16}" y="${y+4}">${f2(e.est)} (${f2(e.lo)} to ${f2(e.hi)})</text>`}).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Estimated effects in percentage points with 95% confidence intervals">${t}<line class="zline" x1="${sx(0)}" x2="${sx(0)}" y1="${T}" y2="${T+rowH*3}"/>${rows}<text class="tick" x="${L}" y="${H-2}">percentage points, 95% confidence interval</text></svg>`;
+}
+function permSvg(all,j,obs){
+  const W=300,H=118,L=10,RR=10,B=26,vals=all.map(a=>a[j]);
+  const lo=Math.min(...vals,0),hi=Math.max(...vals,0),pad=(hi-lo)*0.12||0.5,a=lo-pad,b=hi+pad,sx=v=>L+(v-a)/(b-a)*(W-L-RR);
+  const span=b-a,step=[0.25,0.5,1,2,5,10].find(q=>span/q<=6)||10;
+  let t='';for(let v=Math.ceil(a/step)*step;v<=b;v+=step){t+=`<text class="tick" x="${sx(v)}" y="${H-8}" text-anchor="middle">${(Math.abs(v)<1e-9?0:v).toFixed(step<1?2:0).replace('-','−')}</text>`}
+  const groups=new Map();vals.forEach(v=>{const k=v.toFixed(6);groups.set(k,(groups.get(k)||0)+1)});
+  const ok=obs[j].toFixed(6);let dots='';const r=4.5;
+  groups.forEach((cnt,k)=>{for(let i=0;i<cnt;i++){dots+=`<circle class="${k===ok&&i===0?'po':'pd'}" cx="${sx(+k)}" cy="${H-B-r-i*(2*r+1)}" r="${r}"/>`}});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The 24 permuted values of the effect, with the observed value highlighted"><line class="grid" x1="${L}" x2="${W-RR}" y1="${H-B}" y2="${H-B}"/><line class="zline" x1="${sx(0)}" x2="${sx(0)}" y1="6" y2="${H-B}"/>${dots}${t}</svg>`;
+}
 function renderAnalysis(){
-  const P=S.P,{r}=rateByEmail(S.exp),R=r.map(x=>x*100);
-  const c=contrasts(S.exp),truth=[P.eS,P.eC,P.eSC];
+  const P=S.P,exp=S.exp,G=exp.rows.length,real=S.mode==='real';
+  const {r,n:nn,y:yy}=rateByEmail(exp),R=r.map(x=>x*100);
+  const c=contrasts(exp),truth=[P.eS,P.eC,P.eSC];
+  const fit=fitExp(exp,'reg',1,P.method);S.fit=fit;
+  const me=fit?modelEffects(fit,P.method,G):null;
   const a=x=>x.toFixed(1);
+  $('ratesTable').innerHTML=`<thead><tr><th>Email</th><th>Students</th><th>Registered</th><th>Rate</th><th>95% CI</th></tr></thead><tbody>`+
+    [0,1,2,3].map(e=>`<tr><td>${e+1} · ${EMAIL_NAMES[e]}</td><td>${nn[e].toLocaleString('en-US')}</td><td>${yy[e].toLocaleString('en-US')}</td><td>${R[e].toFixed(2)}%</td><td>${me?`${(me.rates[e].lo*100).toFixed(2)}% to ${(me.rates[e].hi*100).toFixed(2)}%`:''}</td></tr>`).join('')+`</tbody>`;
   const eqs=[
    `(${a(R[1])} + ${a(R[3])})/2 − (${a(R[0])} + ${a(R[2])})/2 = <b>${f2(c[0])} pts</b>`,
    `(${a(R[2])} + ${a(R[3])})/2 − (${a(R[0])} + ${a(R[1])})/2 = <b>${f2(c[1])} pts</b>`,
    `½[(${a(R[3])} − ${a(R[2])}) − (${a(R[1])} − ${a(R[0])})] = <b>${f2(c[2])} pts</b>`];
-  $('calc').innerHTML=NAMES.map((n,i)=>`<div class="calc-row"><div class="n">${n}</div><div class="eq">${eqs[i]}</div><div class="cmp">${S.mode==='real'?'Computed from the observed rates.':`You assumed ${f2(truth[i])}. The difference comes from chance.`}</div></div>`).join('');
-  const fit=fitExp(S.exp,'reg',1,P.method);S.fit=fit;
-  $('fitSub').textContent=`Coefficients are on the log-odds scale, with standard errors clustered by house (${P.method==='t'?`t test, ${S.exp.rows.length-1} df`:'normal test'}). An effect counts as significant when p is below ${pct(P.alpha)}.`;
+  $('calc').innerHTML=NAMES.map((n,i)=>`<div class="calc-row"><div class="n">${n}</div><div class="eq">${eqs[i]}</div><div class="cmp">${real?'Computed from the observed rates.':`You assumed ${f2(truth[i])}. The difference comes from chance.`}${me?` 95% CI: ${f2(me.eff[i].lo)} to ${f2(me.eff[i].hi)} pts.`:''}</div></div>`).join('');
+  $('forest').innerHTML=me?forestSvg(me.eff):'';
+  $('fitSub').textContent=`Coefficients are on the log-odds scale, with standard errors clustered by house (${P.method==='t'?`t test, ${G-1} df`:'normal test'}). An effect counts as significant when p is below ${pct(P.alpha)}.`;
   if(fit){
     const terms=['Intercept','Social (S)','Civic (C)','S × C'];
-    $('fitTable').innerHTML=`<thead><tr><th>Term</th><th>Coefficient</th><th>Clustered SE</th>${S.mode==='real'?'<th>95% CI</th>':''}<th>z</th><th>p-value</th><th class="l">Result</th></tr></thead><tbody>`+
-     terms.map((t,i)=>{const s=i>0&&fit.p[i]<P.alpha;return `<tr><td>${t}</td><td>${f2(fit.b[i])}</td><td>${fit.se[i].toFixed(2)}</td>${S.mode==='real'?`<td>${f2(fit.b[i]-tCrit(P.method,S.exp.rows.length-1)*fit.se[i])} to ${f2(fit.b[i]+tCrit(P.method,S.exp.rows.length-1)*fit.se[i])}</td>`:''}<td>${f2(fit.z[i])}</td><td>${fit.p[i]<0.001?'<0.001':fit.p[i].toFixed(3)}</td><td class="l">${i===0?'':`<span class="pill ${s?'yes':'no'}">${s?'significant':'not significant'}</span>`}</td></tr>`}).join('')+`</tbody>`;
+    $('fitTable').innerHTML=`<thead><tr><th>Term</th><th>Coefficient</th><th>Clustered SE</th><th>95% CI</th><th>Odds ratio</th><th>z</th><th>p-value</th><th class="l">Result</th></tr></thead><tbody>`+
+     terms.map((t,i)=>{const s=i>0&&fit.p[i]<P.alpha,lo=fit.b[i]-me.tc*fit.se[i],hi=fit.b[i]+me.tc*fit.se[i];return `<tr><td>${t}</td><td>${f2(fit.b[i])}</td><td>${fit.se[i].toFixed(2)}</td><td>${f2(lo)} to ${f2(hi)}</td><td>${i===0?'':Math.exp(fit.b[i]).toFixed(2)}</td><td>${f2(fit.z[i])}</td><td>${fit.p[i]<0.001?'<0.001':fit.p[i].toFixed(3)}</td><td class="l">${i===0?'':`<span class="pill ${s?'yes':'no'}">${s?'significant':'not significant'}</span>`}</td></tr>`}).join('')+`</tbody>`;
     const hit=NAMES.filter((n,i)=>fit.p[i+1]<P.alpha);
     $('anRead').textContent=hit.length?`In this experiment, ${listJoin(hit).toLowerCase()} ${hit.length>1?'were':'was'} significant.`:`In this experiment, no effect was significant.`;
-  }else{$('fitTable').innerHTML='<tbody><tr><td>The model did not fit for this draw.</td></tr></tbody>';$('anRead').textContent='The regression could not be fit for this draw.'}
+    const d=dispersion(exp,fit);
+    $('dispText').textContent=isFinite(d.ratio)
+      ?`Houses that got the same email still differ from each other. Their spread is ${d.ratio.toFixed(2)} times what chance alone predicts (chi-square ${d.x2.toFixed(1)}, ${d.df} df, p ${d.p<0.001?'<0.001':d.p.toFixed(2)}). ${d.ratio>1.5&&d.p<0.05?'That is more than chance, which is why standard errors are clustered by house.':'That is close to what chance predicts, so clustering changes the result only a little here.'}`
+      :'There are too few houses to compare their spread.';
+    const pt=permTest(exp);
+    $('permText').textContent=`The four emails could have landed on the four house groups in ${pt.n} ways. Each dot is the effect under one of those ways. The highlighted dot is the one that happened. The p-value is the share of ways at least as extreme: ${pt.p.map((v,i)=>`${NAMES[i].toLowerCase()} ${v.toFixed(2)}`).join(', ')}. With four groups, no p-value can go below ${Math.min(...pt.pmin).toFixed(2)}.`;
+    $('permPlots').innerHTML=NAMES.map((nm,j)=>`<div class="mc"><h4>${nm}</h4>${permSvg(pt.all,j,pt.obs)}</div>`).join('');
+  }else{
+    $('fitTable').innerHTML='<tbody><tr><td>The model did not fit for this draw.</td></tr></tbody>';$('anRead').textContent='The regression could not be fit for this draw.';
+    $('dispText').textContent='';$('permText').textContent='';$('permPlots').innerHTML='';
+  }
 }
 
 /* ---------- conclusion ---------- */
@@ -953,15 +1157,15 @@ function permTest(exp){
   const gr=groupRates(exp,'reg');
   const perms=[];(function rec(a,rest){if(!rest.length){perms.push(a);return}rest.forEach((v,i)=>rec([...a,v],[...rest.slice(0,i),...rest.slice(i+1)]))})([],[0,1,2,3]);
   const stat=pm=>{const r=[0,0,0,0];for(let k=0;k<4;k++)r[pm[k]]=gr[k];return [((r[1]+r[3])/2-(r[0]+r[2])/2)*100,((r[2]+r[3])/2-(r[0]+r[1])/2)*100,0.5*((r[3]-r[2])-(r[1]-r[0]))*100]};
-  const all=perms.map(stat),obs=stat([0,1,2,3]);
+  const all=perms.map(stat),obs=stat(exp.perm);
   const p=[0,1,2].map(j=>all.filter(a=>Math.abs(a[j])>=Math.abs(obs[j])-1e-9).length/perms.length);
   const pmin=[0,1,2].map(j=>{const mx=Math.max(...all.map(a=>Math.abs(a[j])));return all.filter(a=>Math.abs(a[j])>=mx-1e-9).length/perms.length});
-  return {p,pmin,obs,n:perms.length};
+  return {p,pmin,obs,all,n:perms.length};
 }
 function renderRealConclusion(){
   const P=S.P,fit=S.fit,exp=S.exp,G=exp.rows.length,R=S.real;
   const el=$('cnReal');
-  $('cnLede').textContent='What the data supports, and how much weight it can bear with this design.';
+  $('cnLede').textContent='What the data supports, given that only four groups were randomized.';
   if(!fit){el.innerHTML='<p class="readout">The regression could not be fit, so there are no estimates to report.</p>';return}
   const tc=tCrit(P.method,G-1),pt=permTest(exp),c=contrasts(exp);
   const ci=(b,se)=>[b-tc*se,b+tc*se],or=v=>Math.exp(v).toFixed(2);
@@ -990,6 +1194,7 @@ document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click'
 ['base','eS','eC','eSC'].forEach(id=>$(id).addEventListener('input',checkRates));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 $('go').addEventListener('click',start);
+$('sendBack').addEventListener('click',()=>{if(S.cancelSend)S.cancelSend();S.run++;show('start')});
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.mode)));
 setupUploader('as',asFields,asOnChange,sampleRoster);
 setupUploader('ld',ldFields,ldOnChange,sampleOutcomes);
