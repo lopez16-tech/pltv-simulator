@@ -20,6 +20,13 @@ The whole app is one file, `index.html`. It has no build step and no dependencie
 - A registrant votes with chance q (0.4 by default). Voting is tested for one election and for several pooled.
 - Tests use a logistic regression with house-clustered standard errors, either a t test (12 df) or a normal test.
 
+## Running it on real data
+
+The start screen has two more modes. Both read files inside the browser, so nothing is uploaded anywhere. Opening `index.html` from your own computer is the safest way to use real student data.
+
+- **Plan the experiment.** Upload a roster (`student_id`, `house`, optional `class_year` and `group`). The app splits the houses into four groups (your own column, the groups from the slides, or balanced by size), randomly assigns one email to each group with a seed, checks group size and class-year balance, and produces an assignment file (`student_id,house,group,email,social,civic,subject`) to copy or download.
+- **Analyze real results.** Upload one row per student (house, email 1 to 4 or social and civic columns, outcome 1 or 0) or one row per house (with a student count and a registered count). The app validates the file, then shows the same overview and analysis pages, and a conclusion page with 95% confidence intervals, odds ratios, a clustered p-value, and an exact permutation p-value over the 24 possible assignments of emails to groups.
+
 ## Caveats
 
 With 13 clusters, clustered standard errors are often too small, and only four units are randomized. The false-positive check on the conclusion page shows how much this inflates the results.

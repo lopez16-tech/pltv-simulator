@@ -136,6 +136,21 @@ svg .dot{fill:var(--accent)}
 .legend .th::before{opacity:.4}
 .legend .b::before{background:var(--accent)}
 #s-conclusion .nav{order:9}
+.alt{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.85rem;flex-wrap:wrap;justify-content:center}
+.linkbtn{background:transparent;border:0;color:var(--fg);text-decoration:underline;cursor:pointer;padding:0;font-size:.85rem}
+.up{display:grid;gap:10px}
+.up textarea{width:100%;min-height:84px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--fg)}
+.up input[type=file]{width:100%}
+.upbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.map{display:grid;gap:8px;margin-top:6px}
+.mapf{grid-template-columns:1fr minmax(120px,220px)}
+.msgs{display:grid;gap:4px;margin:10px 0 0;padding:0;list-style:none;font-size:.85rem}
+.msgs .e{color:var(--accent)}.msgs .w{color:var(--warn)}.msgs .o{color:var(--good)}
+.subj{display:grid;gap:6px;margin-bottom:12px}
+.subj label{font-size:.85rem;color:var(--muted)}
+.subj input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.stack{display:grid;gap:14px}
+.mini{font-size:.82rem}
 .rowtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{background:transparent;border:0;padding:6px 14px;cursor:pointer;font-size:.85rem}
@@ -144,7 +159,7 @@ svg .dot{fill:var(--accent)}
 .rawpage{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
 .rawwrap{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px}
 #rawTable thead th{position:sticky;top:0;background:var(--surface)}
-#rawText{width:100%;height:120px;margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--fg)}
+#rawText,#asText{width:100%;height:120px;margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--fg)}
 .stage.leaving{opacity:0;transform:translateY(-12px);transition:opacity .28s ease,transform .28s ease}
 .stage.entering>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
 .stage.entering>*:nth-child(2){animation-delay:.07s}
@@ -166,6 +181,7 @@ svg .dot{fill:var(--accent)}
     <p class="lede">Send four subject lines to 5,884 simulated students and see who registers.</p>
     <button class="big" id="go" type="button">Run the experiment</button>
     <div class="facts">13 college houses · 4 groups · 4 emails</div>
+    <div class="alt"><span>Running it for real?</span><button class="linkbtn" type="button" data-mode="assign">Plan the experiment</button><span>·</span><button class="linkbtn" type="button" data-mode="load">Analyze real results</button></div>
     <details class="assume">
       <summary>Change the assumptions</summary>
       <form onsubmit="return false">
@@ -194,6 +210,46 @@ svg .dot{fill:var(--accent)}
     </details>
   </section>
 
+  <!-- Plan a real experiment -->
+  <section class="stage" id="s-assign" hidden>
+    <div>
+      <div class="eyebrow">Before launch</div>
+      <h2 tabindex="-1">Plan the experiment</h2>
+      <p class="lede">Upload your roster. The app groups the houses, gives each group one of the four emails at random, and checks that the groups are balanced. The file stays in your browser.</p>
+    </div>
+    <div class="card"><h3>1 · Roster</h3><p class="sub">One row per student, with at least a student id and a house.</p><div id="asUp"></div></div>
+    <div class="card">
+      <h3>2 · Emails and randomization</h3>
+      <p class="sub">The subject lines are drafts from the slides. Edit them to match what you will send.</p>
+      <div class="subj">
+        <label for="subj0">Email 1 · neither (low social, low civic)</label><input id="subj0" type="text" value="Reminder: register to vote by [date]">
+        <label for="subj1">Email 2 · social only</label><input id="subj1" type="text" value="Join your housemates: register by [date]">
+        <label for="subj2">Email 3 · civic only</label><input id="subj2" type="text" value="Make your voice count: register by [date]">
+        <label for="subj3">Email 4 · both</label><input id="subj3" type="text" value="Join your housemates and make your voice count: register by [date]">
+      </div>
+      <div class="stack">
+        <div class="field mapf"><label for="asGroup">Grouping<small>How houses are split into four groups</small></label><select id="asGroup"></select></div>
+        <div class="field mapf"><label for="asSeed">Random seed<small>Leave blank for a new draw. Keep the seed so the assignment can be reproduced.</small></label><input id="asSeed" type="number" step="1" placeholder="random"></div>
+        <div><button class="next" id="asGo" type="button">Assign the emails</button></div>
+      </div>
+      <ul class="msgs" id="asMsg"></ul>
+    </div>
+    <div class="card" id="asResult" hidden></div>
+    <div class="nav"><button class="ghost" data-go="start" type="button">Back</button><span></span></div>
+  </section>
+
+  <!-- Analyze real results -->
+  <section class="stage" id="s-load" hidden>
+    <div>
+      <div class="eyebrow">After the election</div>
+      <h2 tabindex="-1">Analyze real results</h2>
+      <p class="lede">Upload the file with each student's email and outcome. The app reads it, shows the same overview and analysis as the simulation, and reports estimates with confidence intervals. The file stays in your browser.</p>
+    </div>
+    <div class="card"><h3>1 · Results file</h3><p class="sub">One row per student (outcome 1 or 0), or one row per house with a student count and a registration count.</p><div id="ldUp"></div></div>
+    <div class="card" id="ldCheck"><h3>2 · Check</h3><p class="sub">Upload a file to see what the app found.</p></div>
+    <div class="nav"><button class="ghost" data-go="start" type="button">Back</button><button class="next" id="ldGo" type="button" disabled>Analyze these results</button></div>
+  </section>
+
   <!-- 2. Transition -->
   <section class="stage sending" id="s-sending" hidden>
     <div>
@@ -214,12 +270,12 @@ svg .dot{fill:var(--accent)}
     <div class="tiles" id="ovTiles"></div>
     <div class="card">
       <h3>Registration rate by email</h3>
-      <p class="sub">Each email went to one group of houses, chosen at random.</p>
+      <p class="sub">Each email went to one group of houses.</p>
       <div class="bars" id="ovBars"></div>
     </div>
     <div class="card">
       <div class="tablewrap"><table id="groupTable"></table></div>
-      <details class="h"><summary>Show all 13 houses</summary><div class="tablewrap"><table id="houseTable"></table></div></details>
+      <details class="h"><summary>Show all houses</summary><div class="tablewrap"><table id="houseTable"></table></div></details>
     </div>
     <div class="card" id="rawCard">
       <div class="rowtop">
@@ -269,6 +325,7 @@ svg .dot{fill:var(--accent)}
       <h2 tabindex="-1">What to conclude</h2>
       <p class="lede" id="cnLede"></p>
     </div>
+    <div class="card" id="cnReal" hidden></div>
     <div class="card" id="cnRun">
       <h3 id="mcTitle">Repeating the experiment</h3>
       <p class="sub" id="mcSub"></p>
@@ -392,8 +449,10 @@ const f2=x=>(x>=0?'':'−')+Math.abs(x).toFixed(2);
 const f1=x=>(x>=0?'':'−')+Math.abs(x).toFixed(1);
 const listJoin=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1];
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const STAGES=['start','sending','overview','analysis','conclusion'];
-const S={P:null,exp:null,sims:null,mc:null,mcRunning:false,skip:false,run:0,timers:[]};
+const STAGES=['start','assign','load','sending','overview','analysis','conclusion'];
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const groupHouses=(exp,g)=>exp.rows.filter(r=>r.h.g===g).map(r=>r.h);
+const S={P:null,exp:null,sims:null,mc:null,mcRunning:false,skip:false,run:0,timers:[],mode:'sim',real:null,up:{as:null,ld:null}};
 
 let cur='start',trTok=0;
 function show(name){
@@ -503,6 +562,7 @@ function renderMC(){
 async function start(){
   S.timers.forEach(clearTimeout);S.timers=[];
   const P=readParams();const run=++S.run;
+  S.mode='sim';S.real=null;
   S.P=P;S.exp=simExperiment(P,mulberry32(P.seed));S.sims=null;S.mc=null;S.mcRunning=false;S.skip=false;
   renderOverview();renderAnalysis();
   show('sending');
@@ -550,21 +610,22 @@ function renderOverview(){
   S.raw=null;$('rawPanel').hidden=true;$('rawText').hidden=true;$('rawBtn').setAttribute('aria-expanded','false');$('rawBtn').textContent='View raw data';
   const exp=S.exp,{r,n,y}=rateByEmail(exp);
   const total=sum(n),reg=sum(y);
-  $('ovLede').textContent=`${total.toLocaleString('en-US')} students in 13 houses got one of four subject lines. ${reg.toLocaleString('en-US')} registered to vote.`;
+  $('ovLede').textContent=`${total.toLocaleString('en-US')} students in ${exp.rows.length} houses got one of four subject lines. ${reg.toLocaleString('en-US')} registered to vote.`;
   const best=r.indexOf(Math.max(...r)),low=r.indexOf(Math.min(...r));
   $('ovTiles').innerHTML=`<div class="tile"><b>${total.toLocaleString('en-US')}</b><span>students emailed</span></div><div class="tile"><b>${reg.toLocaleString('en-US')}</b><span>registered (${(reg/total*100).toFixed(1)}%)</span></div><div class="tile"><b>Email ${best+1}</b><span>highest rate: ${EMAIL_NAMES[best].toLowerCase()}, ${(r[best]*100).toFixed(1)}%</span></div>`;
   const mx=Math.max(...r)*1.15;
   $('ovBars').innerHTML=[0,1,2,3].map(e=>`<div class="bar-row"><div class="bar-label">Email ${e+1}<small>${EMAIL_NAMES[e]}</small></div><div class="line"><div class="track"><div class="fill" style="width:${(r[e]/mx*100).toFixed(1)}%"></div></div><div class="val">${(r[e]*100).toFixed(1)}%</div></div></div>`).join('');
   $('groupTable').innerHTML=`<thead><tr><th>Group</th><th class="l">Houses</th><th class="l">Email</th><th>Students</th><th>Registered</th><th>Rate</th></tr></thead><tbody>`+
    [0,1,2,3].map(g=>{const rr=exp.rows.filter(x=>x.h.g===g);const nn=sum(rr.map(x=>x.n)),yy=sum(rr.map(x=>x.reg));
-     return `<tr><td>${g+1}</td><td class="l" style="white-space:normal;min-width:11rem">${GROUPS[g].map(h=>h.name).join(', ')}</td><td class="l">${exp.perm[g]+1} · ${EMAIL_NAMES[exp.perm[g]]}</td><td>${nn.toLocaleString('en-US')}</td><td>${yy}</td><td>${(yy/nn*100).toFixed(2)}%</td></tr>`}).join('')+`</tbody>`;
+     return `<tr><td>${g+1}</td><td class="l" style="white-space:normal;min-width:11rem">${groupHouses(exp,g).map(h=>esc(h.name)).join(', ')}</td><td class="l">${exp.perm[g]+1} · ${EMAIL_NAMES[exp.perm[g]]}</td><td>${nn.toLocaleString('en-US')}</td><td>${yy}</td><td>${(yy/nn*100).toFixed(2)}%</td></tr>`}).join('')+`</tbody>`;
   $('houseTable').innerHTML=`<thead><tr><th>House</th><th>Group</th><th class="l">Email</th><th>Students</th><th>Registered</th><th>Rate</th></tr></thead><tbody>`+
-   exp.rows.map(x=>`<tr><td>${x.h.name}</td><td>${x.h.g+1}</td><td class="l">${x.e+1} · ${EMAIL_NAMES[x.e]}</td><td>${x.n}</td><td>${x.reg}</td><td>${(x.reg/x.n*100).toFixed(2)}%</td></tr>`).join('')+`</tbody>`;
+   exp.rows.map(x=>`<tr><td>${esc(x.h.name)}</td><td>${x.h.g+1}</td><td class="l">${x.e+1} · ${EMAIL_NAMES[x.e]}</td><td>${x.n}</td><td>${x.reg}</td><td>${(x.reg/x.n*100).toFixed(2)}%</td></tr>`).join('')+`</tbody>`;
 }
 
 /* ---------- raw data ---------- */
 const RAW_PAGE=50;
 function buildRaw(){
+  if(S.mode==='real'){const R=S.real;S.raw={rows:R.rawRows,head:R.rawHead,view:R.rawRows?'students':'houses',page:0};return}
   const rng=mulberry32(S.P.seed+5),rows=[];let id=1;
   S.exp.rows.forEach(r=>{
     const idx=Array.from({length:r.n},(_,i)=>i),flag=new Uint8Array(r.n);
@@ -582,18 +643,19 @@ function renderRaw(){
   const R=S.raw;if(!R)return;
   const stud=R.view==='students',data=rawData(),pages=stud?Math.ceil(data.length/RAW_PAGE):1;
   R.page=Math.max(0,Math.min(R.page,pages-1));
-  const a=stud?R.page*RAW_PAGE:0,slice=stud?data.slice(a,a+RAW_PAGE):data,txt=stud?[1]:[0];
-  $('rawTable').innerHTML=`<thead><tr>${RAW_HEAD[R.view].map((h,i)=>`<th class="${txt.includes(i)?'l':''}">${h}</th>`).join('')}</tr></thead><tbody>`+
-    slice.map(row=>`<tr>${row.map((v,i)=>`<td class="${txt.includes(i)?'l':''}">${v}</td>`).join('')}</tr>`).join('')+`</tbody>`;
+  const a=stud?R.page*RAW_PAGE:0,slice=stud?data.slice(a,a+RAW_PAGE):data,txt=(slice[0]||[]).map((v,i)=>isNaN(+v)||v===''?i:-1).filter(i=>i>=0);
+  const hd=(stud&&R.head)?R.head:RAW_HEAD[R.view];const sb=document.querySelector('[data-raw=students]');if(sb)sb.hidden=!R.rows;
+  $('rawTable').innerHTML=`<thead><tr>${hd.map((h,i)=>`<th class="${txt.includes(i)?'l':''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>`+
+    slice.map(row=>`<tr>${row.map((v,i)=>`<td class="${txt.includes(i)?'l':''}">${esc(v)}</td>`).join('')}</tr>`).join('')+`</tbody>`;
   $('rawInfo').textContent=stud?`Rows ${(a+1).toLocaleString('en-US')} to ${(a+slice.length).toLocaleString('en-US')} of ${data.length.toLocaleString('en-US')}`:`${data.length} rows`;
   $('rawPrev').hidden=$('rawNext').hidden=!stud;
   $('rawPrev').disabled=R.page===0;$('rawNext').disabled=R.page>=pages-1;
   $('rawNote').textContent=stud
-    ?'The simulation draws registrations house by house. Within a house, the registered students are placed at random, so the order of rows carries no information. Social and civic are coded +1 (in the subject line) or -1.'
+    ?(S.mode==='real'?'These are the rows you uploaded, as the app read them.':'The simulation draws registrations house by house. Within a house, the registered students are placed at random, so the order of rows carries no information. Social and civic are coded +1 (in the subject line) or -1.')
     :'These are the counts the regression uses: one row per house, with the email its group received.';
   document.querySelectorAll('[data-raw]').forEach(b=>b.classList.toggle('on',b.dataset.raw===R.view));
 }
-function rawCsv(){return [RAW_HEAD[S.raw.view].join(','),...rawData().map(r=>r.join(','))].join('\n')}
+function rawCsv(){return [((S.raw.view==='students'&&S.raw.head)?S.raw.head:RAW_HEAD[S.raw.view]).join(','),...rawData().map(r=>r.join(','))].join('\n')}
 
 /* ---------- analysis ---------- */
 function renderAnalysis(){
@@ -604,13 +666,13 @@ function renderAnalysis(){
    `(${a(R[1])} + ${a(R[3])})/2 − (${a(R[0])} + ${a(R[2])})/2 = <b>${f2(c[0])} pts</b>`,
    `(${a(R[2])} + ${a(R[3])})/2 − (${a(R[0])} + ${a(R[1])})/2 = <b>${f2(c[1])} pts</b>`,
    `½[(${a(R[3])} − ${a(R[2])}) − (${a(R[1])} − ${a(R[0])})] = <b>${f2(c[2])} pts</b>`];
-  $('calc').innerHTML=NAMES.map((n,i)=>`<div class="calc-row"><div class="n">${n}</div><div class="eq">${eqs[i]}</div><div class="cmp">You assumed ${f2(truth[i])}. The difference comes from chance.</div></div>`).join('');
+  $('calc').innerHTML=NAMES.map((n,i)=>`<div class="calc-row"><div class="n">${n}</div><div class="eq">${eqs[i]}</div><div class="cmp">${S.mode==='real'?'Computed from the observed rates.':`You assumed ${f2(truth[i])}. The difference comes from chance.`}</div></div>`).join('');
   const fit=fitExp(S.exp,'reg',1,P.method);S.fit=fit;
-  $('fitSub').textContent=`Coefficients are on the log-odds scale, with standard errors clustered by house (${P.method==='t'?'t test, 12 df':'normal test'}). An effect counts as significant when p is below ${pct(P.alpha)}.`;
+  $('fitSub').textContent=`Coefficients are on the log-odds scale, with standard errors clustered by house (${P.method==='t'?`t test, ${S.exp.rows.length-1} df`:'normal test'}). An effect counts as significant when p is below ${pct(P.alpha)}.`;
   if(fit){
     const terms=['Intercept','Social (S)','Civic (C)','S × C'];
-    $('fitTable').innerHTML=`<thead><tr><th>Term</th><th>Coefficient</th><th>Clustered SE</th><th>z</th><th>p-value</th><th class="l">Result</th></tr></thead><tbody>`+
-     terms.map((t,i)=>{const s=i>0&&fit.p[i]<P.alpha;return `<tr><td>${t}</td><td>${f2(fit.b[i])}</td><td>${fit.se[i].toFixed(2)}</td><td>${f2(fit.z[i])}</td><td>${fit.p[i]<0.001?'<0.001':fit.p[i].toFixed(3)}</td><td class="l">${i===0?'':`<span class="pill ${s?'yes':'no'}">${s?'significant':'not significant'}</span>`}</td></tr>`}).join('')+`</tbody>`;
+    $('fitTable').innerHTML=`<thead><tr><th>Term</th><th>Coefficient</th><th>Clustered SE</th>${S.mode==='real'?'<th>95% CI</th>':''}<th>z</th><th>p-value</th><th class="l">Result</th></tr></thead><tbody>`+
+     terms.map((t,i)=>{const s=i>0&&fit.p[i]<P.alpha;return `<tr><td>${t}</td><td>${f2(fit.b[i])}</td><td>${fit.se[i].toFixed(2)}</td>${S.mode==='real'?`<td>${f2(fit.b[i]-tCrit(P.method,S.exp.rows.length-1)*fit.se[i])} to ${f2(fit.b[i]+tCrit(P.method,S.exp.rows.length-1)*fit.se[i])}</td>`:''}<td>${f2(fit.z[i])}</td><td>${fit.p[i]<0.001?'<0.001':fit.p[i].toFixed(3)}</td><td class="l">${i===0?'':`<span class="pill ${s?'yes':'no'}">${s?'significant':'not significant'}</span>`}</td></tr>`}).join('')+`</tbody>`;
     const hit=NAMES.filter((n,i)=>fit.p[i+1]<P.alpha);
     $('anRead').textContent=hit.length?`In this experiment, ${listJoin(hit).toLowerCase()} ${hit.length>1?'were':'was'} significant.`:`In this experiment, no effect was significant.`;
   }else{$('fitTable').innerHTML='<tbody><tr><td>The model did not fit for this draw.</td></tr></tbody>';$('anRead').textContent='The regression could not be fit for this draw.'}
@@ -619,7 +681,10 @@ function renderAnalysis(){
 /* ---------- conclusion ---------- */
 function line(v,cls){return `<div class="line"><div class="track"><div class="fill ${cls}" style="width:${(v*100).toFixed(1)}%"></div><div class="target"></div></div><div class="val">${pct(v)}</div></div>`}
 function renderConclusion(){
-  const P=S.P,fit=S.fit;
+  const P=S.P,fit=S.fit,real=S.mode==='real';
+  $('cnReal').hidden=!real;$('cnRun').hidden=real;
+  document.querySelector('#s-conclusion .nav .next').textContent=real?'Back to start':'Run another experiment';
+  if(real){$('cnBody').hidden=true;renderRealConclusion();return}
   const hit=fit?NAMES.filter((n,i)=>fit.p[i+1]<P.alpha):[];
   $('cnLede').textContent=hit.length?`This experiment found ${listJoin(hit).toLowerCase()}. The bars below show how often the design finds each effect across repeats.`:`This experiment found no significant effect. The bars below show how often the design finds each effect across repeats.`;
   if(!S.sims&&!S.mcRunning)startMonteCarlo();
@@ -644,12 +709,298 @@ function renderConclusion(){
   $('fpText').innerHTML=`With no true effects, the same test flagged ${pct(r.nul[0])}, ${pct(r.nul[1])} and ${pct(r.nul[2])} of experiments as significant for social, civic and interaction. It should be ${pct(P.alpha)}.${mx>P.alpha*1.5?' It runs high, so treat the power bars as optimistic.':''}`;
 }
 
+
+/* ---------- real data: shared helpers ---------- */
+function parseCsv(text){
+  text=text.replace(/^﻿/,'');
+  const first=text.split(/\r?\n/,1)[0],cnt=c=>first.split(c).length;
+  const delim=cnt('\t')>cnt(',')&&cnt('\t')>=cnt(';')?'\t':(cnt(';')>cnt(',')?';':',');
+  const rows=[];let row=[],cell='',q=false;
+  const push=()=>{row.push(cell);cell='';if(row.length>1||row[0]!=='')rows.push(row);row=[]};
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
+    else if(c==='"')q=true;
+    else if(c===delim){row.push(cell);cell=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;push()}
+    else cell+=c}
+  if(cell!==''||row.length)push();
+  if(!rows.length)return {head:[],rows:[]};
+  const head=rows.shift().map(h=>h.trim());
+  return {head,rows:rows.map(r=>head.map((_,i)=>(r[i]??'').trim()))};
+}
+const csvCell=v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function guessCol(d,re,noAt){
+  for(let i=0;i<d.head.length;i++){
+    if(!re.test(d.head[i]))continue;
+    if(noAt&&d.rows.slice(0,20).some(r=>String(r[i]).includes('@')))continue;
+    return i;
+  }
+  return -1;
+}
+function tCrit(method,df){
+  if(method!=='t')return 1.959964;
+  let lo=0,hi=60;for(let i=0;i<60;i++){const m=(lo+hi)/2;if(pTwoSided(m,'t',df)>0.05)lo=m;else hi=m}
+  return (lo+hi)/2;
+}
+function uploaderHtml(p,fields){
+  return `<div class="up">
+    <div class="upbar"><input type="file" id="${p}File" accept=".csv,.tsv,.txt,text/csv,text/plain" aria-label="Choose a CSV file"><button class="ghost" id="${p}Sample" type="button">Try a sample file</button></div>
+    <textarea id="${p}Text" placeholder="Or paste CSV text here, header row first" aria-label="Paste CSV text"></textarea>
+    <p class="meta" id="${p}Info"></p>
+    <div class="map" id="${p}Map" hidden>${fields.map(f=>`<div class="field mapf"><label for="${p}M_${f.key}">${f.label}${f.hint?`<small>${f.hint}</small>`:''}</label><select id="${p}M_${f.key}"></select></div>`).join('')}</div>
+  </div>`;
+}
+function setupUploader(p,fields,onChange,sampleFn){
+  $(p+'Up').innerHTML=uploaderHtml(p,fields);
+  const handle=(text,name)=>{
+    let d=null;try{d=parseCsv(text)}catch(e){}
+    if(!d||!d.head.length||!d.rows.length){S.up[p]=null;$(p+'Map').hidden=true;$(p+'Info').textContent='The app found no data rows. Check that the first row is a header.';onChange();return}
+    S.up[p]={...d,name};
+    $(p+'Info').textContent=`${name||'Pasted text'}: ${d.rows.length.toLocaleString('en-US')} rows and ${d.head.length} columns (${d.head.join(', ')}).`;
+    fields.forEach(f=>{const sel=$(`${p}M_${f.key}`);sel.innerHTML='<option value="">(none)</option>'+d.head.map((h,i)=>`<option value="${i}">${esc(h)}</option>`).join('');const gi=guessCol(d,f.re,f.noAt);sel.value=gi>=0?String(gi):''});
+    $(p+'Map').hidden=false;onChange();
+  };
+  $(p+'File').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>handle(String(r.result),f.name);r.readAsText(f)});
+  $(p+'Sample').addEventListener('click',()=>{$(p+'Text').value='';handle(sampleFn(),'sample.csv')});
+  let tm=null;$(p+'Text').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{if(e.target.value.trim())handle(e.target.value,'')},350)});
+  fields.forEach(f=>$(`${p}M_${f.key}`).addEventListener('change',onChange));
+}
+function sampleRoster(){
+  const rng=mulberry32(77),yrs=[2027,2028,2029,2030],out=['student_id,house,class_year'];let id=1;
+  HOUSES.forEach(h=>{for(let i=0;i<h.n;i++)out.push(`S${String(id++).padStart(4,'0')},${h.name},${yrs[Math.floor(rng()*4)]}`)});
+  return out.join('\n');
+}
+function sampleOutcomes(){
+  const P=readParams(),exp=simExperiment({...P,noVote:true},mulberry32(Math.floor(Math.random()*1e6))),rng=mulberry32(5),out=['student_id,house,email,registered'];let id=1;
+  exp.rows.forEach(r=>{const idx=Array.from({length:r.n},(_,i)=>i),flag=new Uint8Array(r.n);
+    for(let i=0;i<r.reg;i++){const j=i+Math.floor(rng()*(r.n-i));[idx[i],idx[j]]=[idx[j],idx[i]];flag[idx[i]]=1}
+    for(let i=0;i<r.n;i++)out.push(`S${String(id++).padStart(4,'0')},${r.h.name},${r.e+1},${flag[i]}`)});
+  return out.join('\n');
+}
+async function copyText(text,btn,area,label){
+  try{await navigator.clipboard.writeText(text);btn.textContent='Copied';setTimeout(()=>btn.textContent=label,1500)}
+  catch(e){area.hidden=false;area.value=text;area.focus();area.select();btn.textContent='Press Ctrl+C or Cmd+C';setTimeout(()=>btn.textContent=label,3000)}
+}
+function downloadText(text,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+
+/* ---------- plan a real experiment ---------- */
+const asFields=[
+  {key:'id',label:'Student id',re:/(^|_)id$|student/i},
+  {key:'house',label:'House',re:/house|college|residen|dorm/i},
+  {key:'cls',label:'Class year (optional)',re:/class|year|grad/i},
+  {key:'grp',label:'Group (optional)',hint:'Use this if the groups are already decided',re:/^group$|^grp$/i}];
+let ASG=null;
+function readRoster(){
+  const U=S.up.as;if(!U)return null;
+  const g=k=>{const v=$('asM_'+k).value;return v===''?-1:+v};
+  const ii=g('id'),ih=g('house'),ic=g('cls'),ig=g('grp');
+  if(ih<0)return {err:'Choose the house column.'};
+  const rows=U.rows.map((r,i)=>({id:ii>=0?r[ii]:String(i+1),house:r[ih],cls:ic>=0?r[ic]:'',grp:ig>=0?r[ig]:''})).filter(r=>r.house!=='');
+  if(rows.length<20)return {err:'The roster needs at least 20 students with a house.'};
+  const houses=new Map();rows.forEach(r=>houses.set(r.house,(houses.get(r.house)||0)+1));
+  if(houses.size<4)return {err:'The roster needs at least four houses to make four groups.'};
+  const ids=new Set(rows.map(r=>r.id));
+  return {rows,houses,hasCls:ic>=0,hasGrp:ig>=0,dupIds:ii>=0&&ids.size<rows.length};
+}
+function groupMap(R,mode){
+  const map=new Map();
+  if(mode==='col'){
+    const lab=new Map();
+    for(const r of R.rows){if(lab.has(r.house)&&lab.get(r.house)!==r.grp)return {err:`House ${r.house} appears in more than one group in your file.`};lab.set(r.house,r.grp)}
+    const labels=[...new Set(lab.values())].sort();
+    if(labels.length!==4)return {err:`Your group column has ${labels.length} groups. It needs exactly four.`};
+    lab.forEach((l,h)=>map.set(h,labels.indexOf(l)));
+  }else if(mode==='slide'){
+    const by=new Map(HOUSES.map(h=>[h.name.toLowerCase(),h.g]));
+    R.houses.forEach((n,h)=>map.set(h,by.get(h.toLowerCase())));
+  }else{
+    const tot=[0,0,0,0];
+    [...R.houses.entries()].sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)).forEach(([h,n])=>{const g=tot.indexOf(Math.min(...tot));tot[g]+=n;map.set(h,g)});
+  }
+  return {map};
+}
+function asOnChange(){
+  const R=readRoster(),sel=$('asGroup'),prev=sel.value,opts=[];
+  if(R&&!R.err){
+    if(R.hasGrp)opts.push(['col','Use the group column in my file']);
+    const names=new Set(HOUSES.map(h=>h.name.toLowerCase()));
+    if([...R.houses.keys()].every(h=>names.has(h.toLowerCase())))opts.push(['slide','Use the groups from the slides']);
+  }
+  opts.push(['balance','Balance groups by size']);
+  sel.innerHTML=opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+  if(opts.some(o=>o[0]===prev))sel.value=prev;
+  $('asResult').hidden=true;
+  const m=$('asMsg');
+  if(!S.up.as)m.innerHTML='';
+  else if(!R||R.err)m.innerHTML=`<li class="e">${esc(R?R.err:'')}</li>`;
+  else m.innerHTML=`<li class="o">${R.rows.length.toLocaleString('en-US')} students in ${R.houses.size} houses.</li>`+(R.dupIds?'<li class="w">Some student ids appear more than once.</li>':'');
+}
+function runAssign(){
+  const R=readRoster(),m=$('asMsg');
+  if(!R||R.err){m.innerHTML=`<li class="e">${esc(R?R.err:'Upload a roster first.')}</li>`;return}
+  const gm=groupMap(R,$('asGroup').value);
+  if(gm.err){m.innerHTML=`<li class="e">${esc(gm.err)}</li>`;return}
+  const sv=parseFloat($('asSeed').value),seed=isFinite(sv)?Math.round(sv):Math.floor(Math.random()*1e6);
+  const perm=shuffle([0,1,2,3],mulberry32(seed)),subj=[0,1,2,3].map(i=>$('subj'+i).value.trim());
+  const head=['student_id','house','group','email','social','civic','subject'];
+  const out=R.rows.map(r=>{const g=gm.map.get(r.house),e=perm[g];return [r.id,r.house,g+1,e+1,(e&1)?1:-1,(e&2)?1:-1,subj[e]]});
+  const csv=[head.join(','),...out.map(r=>r.map(csvCell).join(','))].join('\n');
+  const gh=[0,1,2,3].map(()=>[]),gn=[0,0,0,0];
+  R.houses.forEach((n,h)=>{const g=gm.map.get(h);gh[g].push(h);gn[g]+=n});
+  const total=sum(gn),ratio=Math.max(...gn)/Math.min(...gn);
+  let msgs=[`<li class="o">Seed ${seed}. Keep it so this assignment can be reproduced.</li>`];
+  msgs.push(ratio>1.25?`<li class="w">The largest group is ${ratio.toFixed(2)} times the smallest. Unequal groups are fine for the analysis, but they make results noisier.</li>`:`<li class="o">Group sizes are within ${((ratio-1)*100).toFixed(0)}% of each other.</li>`);
+  let balance='';
+  if(R.hasCls){
+    const lv=[...new Set(R.rows.map(r=>r.cls))].sort(),cnt=[0,1,2,3].map(()=>new Map());
+    R.rows.forEach(r=>{const c=cnt[gm.map.get(r.house)];c.set(r.cls,(c.get(r.cls)||0)+1)});
+    let worst=0;
+    const share=lv.map(l=>[0,1,2,3].map(g=>(cnt[g].get(l)||0)/gn[g]*100));
+    share.forEach(a=>worst=Math.max(worst,Math.max(...a)-Math.min(...a)));
+    balance=`<h3 style="margin-top:18px">Class year by group</h3><div class="tablewrap"><table><thead><tr><th>Class year</th>${[1,2,3,4].map(g=>`<th>Group ${g}</th>`).join('')}</tr></thead><tbody>${lv.map((l,i)=>`<tr><td>${esc(l)}</td>${share[i].map(v=>`<td>${v.toFixed(1)}%</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    msgs.push(worst>5?`<li class="w">Class year differs by up to ${worst.toFixed(1)} points between groups. Try another seed or a different grouping.</li>`:`<li class="o">Class year differs by at most ${worst.toFixed(1)} points between groups.</li>`);
+  }
+  m.innerHTML=msgs.join('');
+  ASG={csv};
+  $('asResult').hidden=false;
+  $('asResult').innerHTML=`<h3>Assignment</h3><p class="sub">Each group gets one email. ${total.toLocaleString('en-US')} students in total.</p>
+    <div class="tablewrap"><table><thead><tr><th>Group</th><th class="l">Houses</th><th>Students</th><th class="l">Email</th><th class="l">Subject line</th></tr></thead><tbody>${[0,1,2,3].map(g=>`<tr><td>${g+1}</td><td class="l" style="white-space:normal;min-width:11rem">${gh[g].map(esc).join(', ')}</td><td>${gn[g].toLocaleString('en-US')}</td><td class="l">${perm[g]+1} · ${EMAIL_NAMES[perm[g]]}</td><td class="l" style="white-space:normal;min-width:12rem">${esc(subj[perm[g]])}</td></tr>`).join('')}</tbody></table></div>
+    ${balance}
+    <h3 style="margin-top:18px">Assignment file</h3><p class="sub">One row per student. Load this into your mailing tool, and keep a copy with the seed.</p>
+    <div class="tablewrap"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${out.slice(0,6).map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="meta" style="margin-top:8px">First 6 of ${out.length.toLocaleString('en-US')} rows.</p>
+    <div class="upbar" style="margin-top:10px"><button class="ghost" id="asCopy" type="button">Copy as CSV</button>${window.claude?'':'<button class="ghost" id="asDl" type="button">Download CSV</button>'}</div>
+    <p class="meta mini" style="margin-top:8px">${window.claude?'Use Copy to get the file. The download button appears when you open the app from the GitHub copy on your own computer.':'If the download does nothing, use Copy.'}</p>
+    <textarea id="asText" readonly hidden aria-label="CSV text" style="width:100%;height:120px;margin-top:8px"></textarea>`;
+  $('asCopy').addEventListener('click',()=>copyText(ASG.csv,$('asCopy'),$('asText'),'Copy as CSV'));
+  if($('asDl'))$('asDl').addEventListener('click',()=>downloadText(ASG.csv,'pltv-assignment.csv'));
+}
+
+/* ---------- analyze real results ---------- */
+const ldFields=[
+  {key:'house',label:'House',re:/house|college|residen|dorm/i},
+  {key:'email',label:'Email received',hint:'1 to 4, or Neither, Social only, Civic only, Both',re:/^(email|arm|treat|condition|assign)/i,noAt:true},
+  {key:'social',label:'Social charge',hint:'Only if there is no email column',re:/social/i},
+  {key:'civic',label:'Civic charge',hint:'Only if there is no email column',re:/civic/i},
+  {key:'outcome',label:'Outcome',hint:'1 if registered and 0 if not, or a count in house-level files',re:/regist|outcome|^y$|voted|result/i},
+  {key:'students',label:'Students (house-level files only)',hint:'Number of students in the row',re:/^(n|students|size|count|total|enrolled)$/i},
+  {key:'delivered',label:'Delivered (optional)',hint:'Rows marked 0 or no are left out',re:/deliver/i}];
+function buildReal(){
+  const U=S.up.ld;if(!U)return null;
+  const g=k=>{const v=$('ldM_'+k).value;return v===''?-1:+v};
+  const ih=g('house'),ie=g('email'),is=g('social'),ic=g('civic'),io=g('outcome'),inn=g('students'),idl=g('delivered');
+  const errs=[],warns=[];
+  if(ih<0)errs.push('Choose the house column.');
+  if(ie<0&&(is<0||ic<0))errs.push('Choose the email column, or both the social and civic columns.');
+  if(io<0)errs.push('Choose the outcome column.');
+  if(errs.length)return {errs,warns};
+  const yes=new Set(['1','true','yes','y','t','registered']),no=new Set(['0','false','no','n','f']);
+  const col=ie>=0?U.rows.map(r=>r[ie].toLowerCase()):[];
+  const zeroBased=ie>=0&&col.includes('0')&&!col.includes('4');
+  const names=EMAIL_NAMES.map(x=>x.toLowerCase());
+  const parseEmail=v=>{v=v.toLowerCase();if(/^[0-4]$/.test(v)){const k=+v-(zeroBased?0:1);return k>=0&&k<4?k:-1}return names.indexOf(v)};
+  const pos=v=>{v=v.toLowerCase();return v==='1'||v==='true'||v==='yes'||v==='y'};
+  const neg=v=>{v=v.toLowerCase();return v==='0'||v==='-1'||v==='false'||v==='no'||v==='n'};
+  const cells=new Map(),drop={delivered:0,email:0,outcome:0,missing:0,house:0},bad=new Set();
+  const used=[];
+  U.rows.forEach((r,ri)=>{
+    if(idl>=0&&no.has(r[idl].toLowerCase())){drop.delivered++;return}
+    if(r[ih]===''){drop.house++;return}
+    let e;
+    if(ie>=0)e=parseEmail(r[ie]);
+    else{const s=r[is],c=r[ic];e=(pos(s)||neg(s))&&(pos(c)||neg(c))?(pos(s)?1:0)+(pos(c)?2:0):-1}
+    if(e<0){drop.email++;bad.add(ie>=0?r[ie]:r[is]+'/'+r[ic]);return}
+    let n=1,y;
+    if(inn>=0){n=+r[inn];y=+r[io];if(r[inn]===''||r[io]===''){drop.missing++;return}if(!(n>0)||!(y>=0)||y>n||!Number.isFinite(y)||!Number.isFinite(n)){drop.outcome++;return}}
+    else{const o=r[io].toLowerCase();if(o===''){drop.missing++;return}if(yes.has(o))y=1;else if(no.has(o))y=0;else{drop.outcome++;bad.add(r[io]);return}}
+    const key=r[ih]+'\u0001'+e;let c=cells.get(key);if(!c){c={name:r[ih],e,n:0,reg:0};cells.set(key,c)}
+    c.n+=n;c.reg+=y;used.push(ri);
+  });
+  if(drop.delivered)warns.push(`${drop.delivered.toLocaleString('en-US')} rows marked as not delivered were left out.`);
+  if(drop.house)warns.push(`${drop.house} rows with no house were left out.`);
+  if(drop.missing)warns.push(`${drop.missing.toLocaleString('en-US')} rows with a missing outcome were left out.`);
+  if(drop.email)warns.push(`${drop.email.toLocaleString('en-US')} rows had an email value the app could not read (${[...bad].slice(0,4).map(v=>`"${esc(v)}"`).join(', ')}) and were left out.`);
+  if(drop.outcome)warns.push(`${drop.outcome.toLocaleString('en-US')} rows had an outcome the app could not read${inn<0?' (use 1 or 0)':''} and were left out.`);
+  const list=[...cells.values()];
+  const perHouse=new Map();list.forEach(c=>perHouse.set(c.name,(perHouse.get(c.name)||0)+1));
+  const mixed=[...perHouse.values()].filter(v=>v>1).length;
+  if(mixed)warns.push(`${mixed} ${mixed>1?'houses':'house'} received more than one email. The app treats each house and email pair as its own cluster.`);
+  const per=[0,1,2,3].map(e=>{const a=list.filter(c=>c.e===e);return {houses:a.length,n:sum(a.map(c=>c.n)),reg:sum(a.map(c=>c.reg))}});
+  per.forEach((p,e)=>{if(!p.houses)errs.push(`No rows were found for Email ${e+1} (${EMAIL_NAMES[e]}).`)});
+  if(list.length<5)errs.push(`The model needs at least five clusters, and the file has ${list.length}.`);
+  const totN=sum(list.map(c=>c.n)),totY=sum(list.map(c=>c.reg));
+  if(!errs.length&&(totY===0||totY===totN))errs.push('Every row has the same outcome, so there is nothing to compare.');
+  if(errs.length)return {errs,warns,per};
+  const rows=list.map(c=>{const S_=(c.e&1)?1:-1,C_=(c.e&2)?1:-1;return {h:{name:c.name,g:c.e},e:c.e,S:S_,C:C_,n:c.n,reg:c.reg,x:[1,S_,C_,S_*C_]}});
+  const exp={perm:[0,1,2,3],rows,real:true};
+  const student=inn<0;
+  return {errs,warns,per,exp,rawRows:student?U.rows:null,rawHead:student?U.head:null,totN,totY,clusters:list.length,sourceName:U.name};
+}
+function ldOnChange(){
+  const box=$('ldCheck'),R=buildReal();
+  $('ldGo').disabled=true;
+  if(!S.up.ld){box.innerHTML='<h3>2 · Check</h3><p class="sub">Upload a file to see what the app found.</p>';return}
+  if(!R){box.innerHTML='<h3>2 · Check</h3>';return}
+  const li=[...R.errs.map(t=>`<li class="e">${esc(t)}</li>`),...R.warns.map(t=>`<li class="w">${t}</li>`)];
+  let tbl='';
+  if(R.per){tbl=`<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Email</th><th>Houses</th><th>Students</th><th>Registered</th><th>Rate</th></tr></thead><tbody>${R.per.map((p,e)=>`<tr><td>${e+1} · ${EMAIL_NAMES[e]}</td><td>${p.houses}</td><td>${p.n.toLocaleString('en-US')}</td><td>${p.reg.toLocaleString('en-US')}</td><td>${p.n?(p.reg/p.n*100).toFixed(2)+'%':''}</td></tr>`).join('')}</tbody></table></div>`}
+  if(!R.errs.length){li.unshift(`<li class="o">Ready: ${R.totN.toLocaleString('en-US')} students in ${R.clusters} clusters, ${R.totY.toLocaleString('en-US')} with the outcome.</li>`);$('ldGo').disabled=false}
+  box.innerHTML=`<h3>2 · Check</h3><ul class="msgs" style="margin-top:6px">${li.join('')}</ul>${tbl}`;
+}
+function permTest(exp){
+  const gr=groupRates(exp,'reg');
+  const perms=[];(function rec(a,rest){if(!rest.length){perms.push(a);return}rest.forEach((v,i)=>rec([...a,v],[...rest.slice(0,i),...rest.slice(i+1)]))})([],[0,1,2,3]);
+  const stat=pm=>{const r=[0,0,0,0];for(let k=0;k<4;k++)r[pm[k]]=gr[k];return [((r[1]+r[3])/2-(r[0]+r[2])/2)*100,((r[2]+r[3])/2-(r[0]+r[1])/2)*100,0.5*((r[3]-r[2])-(r[1]-r[0]))*100]};
+  const all=perms.map(stat),obs=stat([0,1,2,3]);
+  const p=[0,1,2].map(j=>all.filter(a=>Math.abs(a[j])>=Math.abs(obs[j])-1e-9).length/perms.length);
+  const pmin=[0,1,2].map(j=>{const mx=Math.max(...all.map(a=>Math.abs(a[j])));return all.filter(a=>Math.abs(a[j])>=mx-1e-9).length/perms.length});
+  return {p,pmin,obs,n:perms.length};
+}
+function renderRealConclusion(){
+  const P=S.P,fit=S.fit,exp=S.exp,G=exp.rows.length,R=S.real;
+  const el=$('cnReal');
+  $('cnLede').textContent='What the data supports, and how much weight it can bear with this design.';
+  if(!fit){el.innerHTML='<p class="readout">The regression could not be fit, so there are no estimates to report.</p>';return}
+  const tc=tCrit(P.method,G-1),pt=permTest(exp),c=contrasts(exp);
+  const ci=(b,se)=>[b-tc*se,b+tc*se],or=v=>Math.exp(v).toFixed(2);
+  const sigC=NAMES.filter((n,i)=>fit.p[i+1]<P.alpha),sigP=NAMES.filter((n,i)=>pt.p[i]<P.alpha);
+  const head=sigC.length?`The clustered test found ${listJoin(sigC).toLowerCase()} significant at ${pct(P.alpha)}.`:`The clustered test found no significant effect at ${pct(P.alpha)}.`;
+  const tail=sigP.length?` The permutation test found ${listJoin(sigP).toLowerCase()}.`:` The permutation test found none.`;
+  const rows=NAMES.map((n,i)=>{const b=fit.b[i+1],se=fit.se[i+1],[lo,hi]=ci(b,se);
+    return `<tr><td>${n}</td><td>${f2(c[i])}</td><td>${f2(b)} (${f2(lo)} to ${f2(hi)})</td><td>${or(b)} (${or(lo)} to ${or(hi)})</td><td>${fit.p[i+1]<0.001?'<0.001':fit.p[i+1].toFixed(3)}</td><td>${pt.p[i].toFixed(2)}</td></tr>`}).join('');
+  const mult=tc+0.84,mde=NAMES.map((n,i)=>Math.exp(mult*fit.se[i+1]).toFixed(2));
+  const notes=[
+    `The estimates rest on ${G} clusters (houses), and only four groups received different emails. Clustered standard errors can be too small with this few clusters, so lean on the t option and the permutation test.`,
+    `The permutation test reassigns the four emails across the four groups in all ${pt.n} possible ways. The smallest p-value it can give is ${pt.pmin.map(v=>v.toFixed(2)).join(', ')} for social, civic and interaction. Any p-value near those floors is as strong as this design allows.`,
+    `At 80% power and ${pct(P.alpha)}, the data could reliably detect an odds ratio of about ${mde[0]} for social, ${mde[1]} for civic and ${mde[2]} for the interaction. Smaller real effects would often be missed.`,
+    ...R.warns.map(w=>w)];
+  el.innerHTML=`<p class="readout">${head}${tail}</p>
+    <p class="meta" style="margin-top:6px">${R.totN.toLocaleString('en-US')} students · ${G} clusters · ${R.totY.toLocaleString('en-US')} with the outcome${R.sourceName?` · ${esc(R.sourceName)}`:''}</p>
+    <h3 style="margin-top:18px">Estimates</h3>
+    <p class="sub">Effect in percentage points comes from the four email rates. The log-odds and odds ratio come from the regression, with 95% confidence intervals (${P.method==='t'?`t, ${G-1} df`:'normal'}).</p>
+    <div class="tablewrap"><table><thead><tr><th>Effect</th><th>Effect (pts)</th><th>Log-odds (95% CI)</th><th>Odds ratio (95% CI)</th><th>p, clustered</th><th>p, permutation</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="note" style="margin-top:18px"><h3>Cautions</h3>${notes.map(t=>`<p>${t}</p>`).join('')}</div>`;
+}
+
 /* ---------- wiring ---------- */
 const PRESETS={slides:{base:3,eS:1,eC:0.7,eSC:-0.5},base5:{base:5,eS:1,eC:0.7,eSC:-0.5},null:{base:3,eS:0,eC:0,eSC:0}};
 document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{Object.entries(PRESETS[b.dataset.preset]).forEach(([k,v])=>$(k).value=v);checkRates()}));
 ['base','eS','eC','eSC'].forEach(id=>$(id).addEventListener('input',checkRates));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 $('go').addEventListener('click',start);
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.mode)));
+setupUploader('as',asFields,asOnChange,sampleRoster);
+setupUploader('ld',ldFields,ldOnChange,sampleOutcomes);
+asOnChange();
+$('asGo').addEventListener('click',runAssign);
+$('ldGo').addEventListener('click',()=>{
+  const R=buildReal();if(!R||R.errs.length)return;
+  S.run++;S.timers.forEach(clearTimeout);S.timers=[];
+  S.mode='real';S.P=readParams();S.exp=R.exp;S.real=R;S.sims=null;S.mc=null;S.mcRunning=false;S.fit=null;
+  renderOverview();renderAnalysis();show('overview');
+});
 $('rawBtn').addEventListener('click',()=>{
   const open=$('rawPanel').hidden;
   $('rawPanel').hidden=!open;$('rawBtn').setAttribute('aria-expanded',String(open));$('rawBtn').textContent=open?'Hide raw data':'View raw data';
