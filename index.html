@@ -61,7 +61,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
 .send-card .h{color:var(--muted);font-size:.8rem}
 .send-card .st{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .pbar{height:6px;background:var(--track);border-radius:3px;overflow:hidden}
-.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width 2.2s ease-out}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease-out}
 .counter{font-family:var(--f-head);font-size:clamp(2rem,6vw,3.2rem);font-variant-numeric:tabular-nums;line-height:1}
 .skip{justify-self:start;background:transparent;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.85rem;padding:0}
 
@@ -136,7 +136,25 @@ svg .dot{fill:var(--accent)}
 .legend .th::before{opacity:.4}
 .legend .b::before{background:var(--accent)}
 #s-conclusion .nav{order:9}
-@media(prefers-reduced-motion:reduce){.fill,.pbar i{transition:none}}
+.rowtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:6px 14px;cursor:pointer;font-size:.85rem}
+.seg button.on{background:var(--fg);color:var(--bg)}
+.rawbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 10px}
+.rawpage{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+.rawwrap{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+#rawTable thead th{position:sticky;top:0;background:var(--surface)}
+#rawText{width:100%;height:120px;margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--fg)}
+.stage.leaving{opacity:0;transform:translateY(-12px);transition:opacity .28s ease,transform .28s ease}
+.stage.entering>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.stage.entering>*:nth-child(2){animation-delay:.07s}
+.stage.entering>*:nth-child(3){animation-delay:.14s}
+.stage.entering>*:nth-child(4){animation-delay:.21s}
+.stage.entering>*:nth-child(5){animation-delay:.28s}
+.stage.entering>*:nth-child(6){animation-delay:.35s}
+.stage.entering>*:nth-child(n+7){animation-delay:.42s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fill,.pbar i{transition:none}.stage.leaving{transition:none}.stage.entering>*{animation:none}}
 </style>
 
 <div class="wrap">
@@ -202,6 +220,22 @@ svg .dot{fill:var(--accent)}
     <div class="card">
       <div class="tablewrap"><table id="groupTable"></table></div>
       <details class="h"><summary>Show all 13 houses</summary><div class="tablewrap"><table id="houseTable"></table></div></details>
+    </div>
+    <div class="card" id="rawCard">
+      <div class="rowtop">
+        <div><h3>Raw data</h3><p class="sub" style="margin:0">The rows behind this experiment, one per student or one per house.</p></div>
+        <button class="ghost" id="rawBtn" type="button" aria-expanded="false" aria-controls="rawPanel">View raw data</button>
+      </div>
+      <div id="rawPanel" hidden>
+        <div class="rawbar">
+          <div class="seg"><button type="button" class="on" data-raw="students">Students</button><button type="button" data-raw="houses">Houses</button></div>
+          <button class="ghost" id="rawCopy" type="button">Copy as CSV</button>
+        </div>
+        <div class="rawwrap"><table id="rawTable"></table></div>
+        <div class="rawpage"><button class="ghost" id="rawPrev" type="button">Previous</button><span class="meta" id="rawInfo"></span><button class="ghost" id="rawNext" type="button">Next</button></div>
+        <p class="meta" id="rawNote" style="margin-top:10px"></p>
+        <textarea id="rawText" readonly hidden aria-label="CSV text"></textarea>
+      </div>
     </div>
     <div class="nav"><button class="ghost" data-go="start" type="button">Start over</button><button class="next" data-go="analysis" type="button">Analyze the results</button></div>
   </section>
@@ -361,7 +395,21 @@ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').m
 const STAGES=['start','sending','overview','analysis','conclusion'];
 const S={P:null,exp:null,sims:null,mc:null,mcRunning:false,skip:false,run:0,timers:[]};
 
+let cur='start',trTok=0;
 function show(name){
+  const tk=++trTok,from=$('s-'+cur);
+  STAGES.forEach(s=>$('s-'+s).classList.remove('entering'));
+  if(reduce||name===cur){from.classList.remove('leaving');swap(name);return}
+  from.classList.add('leaving');
+  setTimeout(()=>{
+    if(tk!==trTok)return;
+    from.classList.remove('leaving');swap(name);
+    const to=$('s-'+name);to.classList.add('entering');
+    setTimeout(()=>{if(tk===trTok)to.classList.remove('entering')},1100);
+  },280);
+}
+function swap(name){
+  cur=name;
   STAGES.forEach(s=>$('s-'+s).hidden=s!==name);
   window.scrollTo(0,0);
   const h=$('s-'+name).querySelector('h2');if(h)h.focus({preventScroll:true});
@@ -403,6 +451,8 @@ async function runMonteCarlo(P,seed,run){
   const paths=Array.from({length:RUNS},()=>[[],[],[]]);
   S.mc={paths,done:0,N:P.nSims};
   const nTicks=Math.ceil(P.nSims/STEP);
+  // Uneven pauses between ticks, so the bar speeds up and stalls like a real job.
+  const rawW=Array.from({length:nTicks},()=>0.3+Math.random()**2*2+(Math.random()<0.06?3:0)),wsum=sum(rawW),wts=rawW.map(x=>x/wsum);
   for(let t=0;t<nTicks;t++){
     const t0=performance.now(),n=Math.min(STEP,P.nSims-t*STEP);
     for(let i=0;i<n;i++){
@@ -416,7 +466,7 @@ async function runMonteCarlo(P,seed,run){
     S.mc.done=Math.min(P.nSims,(t+1)*STEP);
     if(run!==S.run)return null;
     renderMC();
-    const ms=S.skip?0:P.waitMs/nTicks;
+    const ms=S.skip?0:P.waitMs*wts[t];
     await new Promise(r=>setTimeout(r,Math.max(0,ms-(performance.now()-t0))));
     if(run!==S.run)return null;
   }
@@ -459,6 +509,14 @@ async function start(){
   await playSending(run);
 }
 
+// A progress curve that speeds up, stalls and bursts instead of moving at one pace.
+function naturalCurve(){
+  const n=6+Math.floor(Math.random()*3);
+  const dt=Array.from({length:n},()=>0.4+Math.random()),dy=Array.from({length:n},()=>0.08+Math.random()**2*1.2);
+  const st=sum(dt),sy=sum(dy);let t=0,y=0;
+  const seg=dt.map((d,i)=>{const s={t0:t/st,t1:(t+d)/st,y0:y/sy,y1:(y+dy[i])/sy};t+=d;y+=dy[i];return s});
+  return u=>{if(u>=1)return 1;if(u<=0)return 0;const s=seg.find(q=>u<q.t1)||seg[n-1];const k=(u-s.t0)/(s.t1-s.t0);return s.y0+(s.y1-s.y0)*k*k*(3-2*k)};
+}
 function playSending(run){
   return new Promise(resolve=>{
     const exp=S.exp,rows=exp.rows,total=sum(rows.map(r=>r.n)),regTotal=sum(rows.map(r=>r.reg));
@@ -471,17 +529,17 @@ function playSending(run){
     const T=(fn,ms)=>S.timers.push(setTimeout(fn,ms*1000*dur));
     const counts=[0,0,0,0];
     [0,1,2,3].forEach(g=>{
-      T(()=>{const n=sum(rows.filter(r=>r.h.g===g).map(r=>r.n));$('pb'+g).style.width='100%';$('st'+g).textContent=`Sending · ${n.toLocaleString('en-US')} students`;
-        const from=sum(counts);counts[g]=n;const to=sum(counts),c0=performance.now(),cs=reduce?50:2200;
-        const tk=now=>{if(finished)return;const f=Math.min(1,(now-c0)/cs);$('counter').textContent=Math.round(from+(to-from)*f).toLocaleString('en-US');if(f<1)requestAnimationFrame(tk);else $('st'+g).textContent=`Sent · ${n.toLocaleString('en-US')} students`};requestAnimationFrame(tk)},1.5+g*2.4);
+      T(()=>{const n=sum(rows.filter(r=>r.h.g===g).map(r=>r.n));const curve=naturalCurve();$('st'+g).textContent=`Sending · ${n.toLocaleString('en-US')} students`;
+        const from=sum(counts);counts[g]=n;const to=sum(counts),c0=performance.now(),cs=reduce?50:2800;
+        const tk=now=>{if(finished)return;const u=Math.min(1,(now-c0)/cs),f=curve(u);$('pb'+g).style.width=(f*100).toFixed(1)+'%';$('counter').textContent=Math.round(from+(to-from)*f).toLocaleString('en-US');if(u<1)requestAnimationFrame(tk);else $('st'+g).textContent=`Sent · ${n.toLocaleString('en-US')} students`};requestAnimationFrame(tk)},1.5+g*2.5+Math.random()*0.5);
     });
     T(()=>{$('sendPhase').textContent='Counting';$('sendTitle').textContent='Registrations are coming in';
       const t0=performance.now(),span=reduce?50:3500;
-      const tick=now=>{if(finished)return;const f=Math.min(1,(now-t0)/span);$('counter').textContent=Math.round(regTotal*f).toLocaleString('en-US');
-        if(f<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+      const cv=naturalCurve();const tick=now=>{if(finished)return;const u=Math.min(1,(now-t0)/span),f=cv(u);$('counter').textContent=Math.round(regTotal*f).toLocaleString('en-US');
+        if(u<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
       document.querySelectorAll('.send-card .st').forEach((el,g)=>{const y=sum(rows.filter(r=>r.h.g===g).map(r=>r.reg));el.textContent=`${y} registered`});
-    },11.5);
-    T(done,16);
+    },13);
+    T(done,17.5);
   });
 }
 
@@ -489,6 +547,7 @@ function playSending(run){
 function rateByEmail(exp){const r=[0,0,0,0],n=[0,0,0,0],y=[0,0,0,0];
   exp.rows.forEach(x=>{n[x.e]+=x.n;y[x.e]+=x.reg});for(let e=0;e<4;e++)r[e]=y[e]/n[e];return {r,n,y}}
 function renderOverview(){
+  S.raw=null;$('rawPanel').hidden=true;$('rawText').hidden=true;$('rawBtn').setAttribute('aria-expanded','false');$('rawBtn').textContent='View raw data';
   const exp=S.exp,{r,n,y}=rateByEmail(exp);
   const total=sum(n),reg=sum(y);
   $('ovLede').textContent=`${total.toLocaleString('en-US')} students in 13 houses got one of four subject lines. ${reg.toLocaleString('en-US')} registered to vote.`;
@@ -502,6 +561,39 @@ function renderOverview(){
   $('houseTable').innerHTML=`<thead><tr><th>House</th><th>Group</th><th class="l">Email</th><th>Students</th><th>Registered</th><th>Rate</th></tr></thead><tbody>`+
    exp.rows.map(x=>`<tr><td>${x.h.name}</td><td>${x.h.g+1}</td><td class="l">${x.e+1} · ${EMAIL_NAMES[x.e]}</td><td>${x.n}</td><td>${x.reg}</td><td>${(x.reg/x.n*100).toFixed(2)}%</td></tr>`).join('')+`</tbody>`;
 }
+
+/* ---------- raw data ---------- */
+const RAW_PAGE=50;
+function buildRaw(){
+  const rng=mulberry32(S.P.seed+5),rows=[];let id=1;
+  S.exp.rows.forEach(r=>{
+    const idx=Array.from({length:r.n},(_,i)=>i),flag=new Uint8Array(r.n);
+    for(let i=0;i<r.reg;i++){const j=i+Math.floor(rng()*(r.n-i));[idx[i],idx[j]]=[idx[j],idx[i]];flag[idx[i]]=1}
+    for(let i=0;i<r.n;i++)rows.push([id++,r.h.name,r.h.g+1,r.e+1,r.S,r.C,flag[i]]);
+  });
+  S.raw={rows,view:'students',page:0};
+}
+const RAW_HEAD={students:['student_id','house','group','email','social','civic','registered'],houses:['house','group','email','social','civic','students','registered','rate']};
+function rawData(){
+  const R=S.raw;
+  return R.view==='students'?R.rows:S.exp.rows.map(r=>[r.h.name,r.h.g+1,r.e+1,r.S,r.C,r.n,r.reg,+(r.reg/r.n).toFixed(5)]);
+}
+function renderRaw(){
+  const R=S.raw;if(!R)return;
+  const stud=R.view==='students',data=rawData(),pages=stud?Math.ceil(data.length/RAW_PAGE):1;
+  R.page=Math.max(0,Math.min(R.page,pages-1));
+  const a=stud?R.page*RAW_PAGE:0,slice=stud?data.slice(a,a+RAW_PAGE):data,txt=stud?[1]:[0];
+  $('rawTable').innerHTML=`<thead><tr>${RAW_HEAD[R.view].map((h,i)=>`<th class="${txt.includes(i)?'l':''}">${h}</th>`).join('')}</tr></thead><tbody>`+
+    slice.map(row=>`<tr>${row.map((v,i)=>`<td class="${txt.includes(i)?'l':''}">${v}</td>`).join('')}</tr>`).join('')+`</tbody>`;
+  $('rawInfo').textContent=stud?`Rows ${(a+1).toLocaleString('en-US')} to ${(a+slice.length).toLocaleString('en-US')} of ${data.length.toLocaleString('en-US')}`:`${data.length} rows`;
+  $('rawPrev').hidden=$('rawNext').hidden=!stud;
+  $('rawPrev').disabled=R.page===0;$('rawNext').disabled=R.page>=pages-1;
+  $('rawNote').textContent=stud
+    ?'The simulation draws registrations house by house. Within a house, the registered students are placed at random, so the order of rows carries no information. Social and civic are coded +1 (in the subject line) or -1.'
+    :'These are the counts the regression uses: one row per house, with the email its group received.';
+  document.querySelectorAll('[data-raw]').forEach(b=>b.classList.toggle('on',b.dataset.raw===R.view));
+}
+function rawCsv(){return [RAW_HEAD[S.raw.view].join(','),...rawData().map(r=>r.join(','))].join('\n')}
 
 /* ---------- analysis ---------- */
 function renderAnalysis(){
@@ -558,4 +650,17 @@ document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click'
 ['base','eS','eC','eSC'].forEach(id=>$(id).addEventListener('input',checkRates));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 $('go').addEventListener('click',start);
+$('rawBtn').addEventListener('click',()=>{
+  const open=$('rawPanel').hidden;
+  $('rawPanel').hidden=!open;$('rawBtn').setAttribute('aria-expanded',String(open));$('rawBtn').textContent=open?'Hide raw data':'View raw data';
+  if(open){if(!S.raw)buildRaw();renderRaw()}
+});
+document.querySelectorAll('[data-raw]').forEach(b=>b.addEventListener('click',()=>{S.raw.view=b.dataset.raw;S.raw.page=0;$('rawText').hidden=true;renderRaw()}));
+$('rawPrev').addEventListener('click',()=>{S.raw.page--;renderRaw()});
+$('rawNext').addEventListener('click',()=>{S.raw.page++;renderRaw()});
+$('rawCopy').addEventListener('click',async()=>{
+  const csv=rawCsv(),b=$('rawCopy');
+  try{await navigator.clipboard.writeText(csv);b.textContent='Copied';setTimeout(()=>b.textContent='Copy as CSV',1500)}
+  catch(e){const t=$('rawText');t.hidden=false;t.value=csv;t.focus();t.select();b.textContent='Press Ctrl+C or Cmd+C';setTimeout(()=>b.textContent='Copy as CSV',3000)}
+});
 </script>
