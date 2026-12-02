@@ -30,3 +30,9 @@ The start screen has two more modes. Both read files inside the browser, so noth
 ## Caveats
 
 With 13 clusters, clustered standard errors are often too small, and only four units are randomized. The false-positive check on the conclusion page shows how much this inflates the results.
+
+## Hosting on Streamlit Community Cloud
+
+`app.py` embeds `index.html` so the app can run on [Streamlit Community Cloud](https://share.streamlit.io). To run it locally: `pip install -r requirements.txt` and `streamlit run app.py`.
+
+To deploy: sign in at share.streamlit.io with GitHub, choose New app, pick this repository, branch `main`, and main file `app.py`. Uploaded files are read by the browser and never reach Streamlit's servers. Community Cloud puts apps to sleep after a few days without visitors, so the first visit afterward takes a moment to wake it.
